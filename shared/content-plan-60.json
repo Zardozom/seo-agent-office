@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "source_csv": "shared/content-plan-60.source.csv",
+  "hub_path": "/blog/",
+  "hub_page_id": null,
+  "schedule": "2 articles per day, 2026-07-01 .. 2026-07-30",
+  "total": 0,
+  "articles": [],
+  "stats": {
+    "planned": 0,
+    "in_progress": 0,
+    "published": 0,
+    "skipped": 0,
+    "failed": 0
+  },
+  "updated": "2026-12-13T10:56:00Z"
+}
