@@ -9,6 +9,9 @@
 
 ---
 
+## 2026-12-25
+- Инициализирован проект сайта [seorost.ru](https://seorost.ru/) в папке [projects/seorost/](projects/seorost/): созданы `site-profile.md`, `content-plan.json` (12 статей на основе первичной семантики Yandex Wordstat) и `session-handoff.md`.
+
 ## 2026-12-24
 - Создан форк исходного репозитория [skorohodovromaclaude920-jpg/seo-agent-office](https://github.com/skorohodovromaclaude920-jpg/seo-agent-office) в [Zardozom/seo-agent-office](https://github.com/Zardozom/seo-agent-office).
 - Изучена полная структура репозитория (13 агентов + Вика, команды, правила, скрипты, навыки, схема handoff и автоматизация Cursor Cloud).
