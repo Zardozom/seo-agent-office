@@ -1,0 +1,16 @@
+# CHANGELOG — SEO Agent Office (Zardozom)
+
+Журнал синхронизации всех сеансов проекта «SEO и статьи для сайтов».
+
+## Правила ведения журнала
+1. В начале каждого чата до любых действий прочитать `CHANGELOG.md` через коннектор GitHub.
+2. После любого изменения обновить `CHANGELOG.md` в GitHub.
+3. В конце ответа после коммита указать: «Журнал в GitHub обновлён» и ссылку на коммит.
+
+---
+
+## 2026-12-24
+- Создан форк исходного репозитория [skorohodovromaclaude920-jpg/seo-agent-office](https://github.com/skorohodovromaclaude920-jpg/seo-agent-office) в [Zardozom/seo-agent-office](https://github.com/Zardozom/seo-agent-office).
+- Изучена полная структура репозитория (13 агентов + Вика, команды, правила, скрипты, навыки, схема handoff и автоматизация Cursor Cloud).
+- Добавлена структурированная справка для ИИ-агентов: [docs/SEO-PIPELINE-SPRAVKA.md](docs/SEO-PIPELINE-SPRAVKA.md).
+- Инициализирован единый журнал синхронизации сеансов `CHANGELOG.md`.
