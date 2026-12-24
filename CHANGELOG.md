@@ -11,6 +11,7 @@
 
 ## 2026-12-25
 - Инициализирован проект сайта [seorost.ru](https://seorost.ru/) в папке [projects/seorost/](projects/seorost/): созданы `site-profile.md`, `content-plan.json` (12 статей на основе первичной семантики Yandex Wordstat) и `session-handoff.md`.
+- Подтверждён стек [seorost.ru](https://seorost.ru/) (WordPress, Astra, Elementor, Yoast SEO, WP Rocket, открыт SSH), обновлён `projects/seorost/site-profile.md` и добавлен workflow деплоя [.github/workflows/deploy-seorost.yml](.github/workflows/deploy-seorost.yml).
 
 ## 2026-12-24
 - Создан форк исходного репозитория [skorohodovromaclaude920-jpg/seo-agent-office](https://github.com/skorohodovromaclaude920-jpg/seo-agent-office) в [Zardozom/seo-agent-office](https://github.com/Zardozom/seo-agent-office).

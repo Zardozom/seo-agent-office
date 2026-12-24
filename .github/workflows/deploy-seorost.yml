@@ -1,0 +1,89 @@
+name: Deploy SEOROST (WordPress)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Mode: check (test connection only) or deploy (upload page-*.php)"
+        required: true
+        default: "check"
+        type: choice
+        options:
+          - check
+          - deploy
+  push:
+    branches:
+      - main
+    paths:
+      - "projects/seorost/pages/**"
+
+jobs:
+  seorost-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Validate required secrets
+        env:
+          FTP_HOST: ${{ secrets.SEOROST_FTP_HOST }}
+          FTP_USER: ${{ secrets.SEOROST_FTP_USER }}
+          FTP_PASS: ${{ secrets.SEOROST_FTP_PASSWORD }}
+          THEME_PATH: ${{ secrets.SEOROST_WP_THEME_PATH }}
+        run: |
+          for var in FTP_HOST FTP_USER FTP_PASS THEME_PATH; do
+            if [ -z "${!var}" ]; then
+              echo "ERROR: Missing secret for $var"
+              exit 1
+            fi
+          done
+          echo "All 4 required SEOROST secrets are present."
+
+      - name: Check connection & list theme directory (SFTP -> FTP fallback)
+        env:
+          FTP_HOST: ${{ secrets.SEOROST_FTP_HOST }}
+          FTP_USER: ${{ secrets.SEOROST_FTP_USER }}
+          FTP_PASS: ${{ secrets.SEOROST_FTP_PASSWORD }}
+          THEME_PATH: ${{ secrets.SEOROST_WP_THEME_PATH }}
+        run: |
+          set +e
+          echo "Trying SFTP (port 22)..."
+          lftp -u "$FTP_USER","$FTP_PASS" "sftp://$FTP_HOST" -e "set sftp:auto-confirm yes; set net:timeout 15; set net:max-retries 2; cls -1 '$THEME_PATH' | head -n 30; bye"
+          SFTP_RC=$?
+          if [ $SFTP_RC -eq 0 ]; then
+            echo "PROTOCOL=sftp" >> $GITHUB_ENV
+            echo "SFTP connection succeeded."
+            exit 0
+          fi
+          echo "SFTP failed (rc=$SFTP_RC), trying FTP (port 21)..."
+          lftp -u "$FTP_USER","$FTP_PASS" "ftp://$FTP_HOST" -e "set ftp:ssl-allow no; set net:timeout 15; set net:max-retries 2; cls -1 '$THEME_PATH' | head -n 30; bye"
+          FTP_RC=$?
+          if [ $FTP_RC -eq 0 ]; then
+            echo "PROTOCOL=ftp" >> $GITHUB_ENV
+            echo "FTP connection succeeded."
+            exit 0
+          fi
+          echo "ERROR: Both SFTP and FTP connections failed."
+          exit 1
+
+      - name: Deploy page-*.php templates
+        if: github.event_name == 'push' || inputs.mode == 'deploy'
+        env:
+          FTP_HOST: ${{ secrets.SEOROST_FTP_HOST }}
+          FTP_USER: ${{ secrets.SEOROST_FTP_USER }}
+          FTP_PASS: ${{ secrets.SEOROST_FTP_PASSWORD }}
+          THEME_PATH: ${{ secrets.SEOROST_WP_THEME_PATH }}
+        run: |
+          if [ ! -d "projects/seorost/pages" ] || [ -z "$(ls -A projects/seorost/pages/page-*.php 2>/dev/null)" ]; then
+            echo "No page-*.php files found in projects/seorost/pages/. Nothing to deploy."
+            exit 0
+          fi
+          if [ "$PROTOCOL" = "sftp" ]; then
+            lftp -u "$FTP_USER","$FTP_PASS" "sftp://$FTP_HOST" -e "set sftp:auto-confirm yes; cd '$THEME_PATH'; lcd projects/seorost/pages; mput page-*.php; bye"
+          else
+            lftp -u "$FTP_USER","$FTP_PASS" "ftp://$FTP_HOST" -e "set ftp:ssl-allow no; cd '$THEME_PATH'; lcd projects/seorost/pages; mput page-*.php; bye"
+          fi
+          echo "Deploy completed via $PROTOCOL."
