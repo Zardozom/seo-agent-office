@@ -1,0 +1,37 @@
+name: Weekly Upstream Sync
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fork
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync from upstream
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/skorohodovromaclaude920-jpg/seo-agent-office.git
+          git fetch upstream main
+          BEFORE=$(git rev-parse HEAD)
+          UPSTREAM_SHA=$(git rev-parse --short upstream/main)
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "Already up to date with upstream ($UPSTREAM_SHA)."
+            exit 0
+          fi
+          git merge --no-edit -X theirs upstream/main
+          TODAY=$(date -u +%Y-%m-%d)
+          printf "\n## %s (Auto-Sync)\n- Подтянуты обновления из upstream (коммит \`%s\`).\n" "$TODAY" "$UPSTREAM_SHA" >> CHANGELOG.md
+          git add CHANGELOG.md
+          git commit -m "chore: weekly sync with upstream ($UPSTREAM_SHA) and update CHANGELOG.md"
+          git push origin main

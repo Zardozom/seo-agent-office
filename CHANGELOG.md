@@ -14,3 +14,4 @@
 - Изучена полная структура репозитория (13 агентов + Вика, команды, правила, скрипты, навыки, схема handoff и автоматизация Cursor Cloud).
 - Добавлена структурированная справка для ИИ-агентов: [docs/SEO-PIPELINE-SPRAVKA.md](docs/SEO-PIPELINE-SPRAVKA.md).
 - Инициализирован единый журнал синхронизации сеансов `CHANGELOG.md`.
+- Настроена еженедельная автосинхронизация с исходным репозиторием через GitHub Actions: [.github/workflows/sync-upstream.yml](.github/workflows/sync-upstream.yml) (каждый понедельник в 06:00 UTC + ручной запуск).
