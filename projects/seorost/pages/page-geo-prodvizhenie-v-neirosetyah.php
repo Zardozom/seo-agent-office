@@ -95,7 +95,7 @@ $page_url   = 'https://seorost.ru/geo-prodvizhenie-v-neirosetyah/';
 </script>
 <?php wp_head(); ?>
 <style id="seorost-isolated-css">
-body.sr-page{margin:0!important;padding:0!important;background:#f8fafc!important;color:#111827!important;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif!important;line-height:1.72!important;font-size:17px!important}
+body.sr-page{margin:0!important;padding:0!important;background:#f8fafc!important;color:#111827!important;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif!important;line-height:1.72!important;font-size:17px!important;overflow-x:hidden!important}
 .sr-page *{box-sizing:border-box}
 .sr-page a{text-decoration:none}
 .sr-article a:not(.sr-btn):not(.sr-btn-sec),.sr-bread a,.sr-footer a{color:#1d4ed8!important}
@@ -113,7 +113,35 @@ body.sr-page a.sr-btn-sec{display:inline-block;border:1px solid rgba(255,255,255
 body.sr-page a.sr-btn-sec:hover{background:rgba(255,255,255,.2)!important}
 .sr-wrap{max-width:1080px;margin:0 auto;padding:32px 20px 80px}
 .sr-bread{font-size:14px;color:#64748b!important;margin-bottom:18px}
-.sr-hero{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%)!important;border-radius:20px;padding:36px 32px;margin-bottom:32px;box-shadow:0 12px 32px rgba(15,23,42,.12)}
+.sr-hero{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%)!important;border-radius:20px;padding:36px 32px;margin-bottom:32px;box-shadow:0 12px 32px rgba(15,23,42,.12);overflow:hidden}
+.sr-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,380px);gap:28px;align-items:center}
+@media(max-width:820px){.sr-hero-grid{grid-template-columns:1fr}}
+.sr-hero-diagram{width:100%;max-width:380px;margin:0 auto}
+.sr-hero-diagram svg{display:block;width:100%;height:auto;max-height:320px}
+@media(max-width:820px){.sr-hero-diagram{margin-top:8px}}
+.sr-geo-flow-node{fill:#1e293b;stroke:#38bdf8;stroke-width:1.5}
+.sr-geo-flow-text{fill:#f8fafc;font-size:11px;font-family:inherit;font-weight:600}
+.sr-geo-flow-sub{fill:#cbd5e1;font-size:9px;font-family:inherit}
+.sr-geo-pulse{animation:srGeoPulse 2.4s ease-in-out infinite}
+.sr-geo-dash{stroke-dasharray:6 5;animation:srGeoDash 1.2s linear infinite}
+@keyframes srGeoPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes srGeoDash{to{stroke-dashoffset:-22}}
+@media(prefers-reduced-motion:reduce){.sr-geo-pulse,.sr-geo-dash{animation:none!important}}
+.sr-geo-ready{background:#f8fafc!important;border:1px solid #cbd5e1;border-radius:16px;padding:22px 20px;margin:28px 0}
+.sr-geo-ready h3{margin:0 0 6px!important;font-size:20px!important;color:#0f172a!important}
+.sr-geo-ready-lead{margin:0 0 16px!important;font-size:15px!important;color:#334155!important}
+.sr-geo-ready-bar{height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-bottom:8px}
+.sr-geo-ready-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#2563eb,#06b6d4);border-radius:999px;transition:width .35s ease}
+.sr-geo-ready-score{font-size:15px;font-weight:700;color:#0f172a!important;margin-bottom:16px}
+.sr-geo-ready-list{list-style:none!important;padding:0!important;margin:0 0 18px!important;display:flex;flex-direction:column;gap:12px}
+.sr-geo-ready-item{display:flex;align-items:flex-start;gap:12px}
+.sr-geo-toggle{flex-shrink:0;width:44px;height:26px;border-radius:999px;border:2px solid #64748b;background:#fff;cursor:pointer;padding:0;position:relative;transition:border-color .2s,background .2s}
+.sr-geo-toggle[aria-checked="true"]{border-color:#2563eb;background:#2563eb}
+.sr-geo-toggle::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#64748b;transition:transform .2s,background .2s}
+.sr-geo-toggle[aria-checked="true"]::after{transform:translateX(18px);background:#fff}
+.sr-geo-toggle:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.sr-geo-ready-label{font-size:15px;color:#1f2937!important;line-height:1.45;cursor:pointer;flex:1;min-width:0}
+.sr-geo-ready-cta{margin-top:4px}
 .sr-badge{display:inline-block;background:rgba(56,189,248,.18)!important;color:#7dd3fc!important;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:14px}
 .sr-hero h1{font-size:clamp(26px,3.8vw,40px)!important;line-height:1.22!important;margin:0 0 16px!important;color:#ffffff!important;font-weight:800!important;text-transform:none!important}
 .sr-lead{font-size:18px!important;color:#e2e8f0!important;margin:0 0 22px!important}
@@ -172,14 +200,51 @@ body.sr-page .sr-toc a:hover{color:#1d4ed8!important}
     <a href="https://seorost.ru/">Главная</a> → <a href="https://seorost.ru/blog/">Блог</a> → GEO-продвижение в нейросетях
   </div>
 
-  <section class="sr-hero">
-    <span class="sr-badge">GEO / AI-поиск · Руководство 2026–2027</span>
-    <h1><?php echo esc_html($page_title); ?></h1>
-    <p class="sr-lead">Пошаговая система оптимизации сайта, контента и бренда под генеративную выдачу. Разбираем, как алгоритмы ChatGPT, Яндекс Алисы, Google Gemini и Perplexity выбирают источники для цитирования и как превратить упоминания в нейросетях в целевые заявки.</p>
-    <div class="sr-meta">
-      <span>Автор: <strong>Илья Ливенцев</strong> (18 лет в SEO, ТОП-100 специалистов Яндекса)</span>
-      <span>Обновлено: 25.12.2026</span>
-      <span>Время чтения: ~8 мин</span>
+  <section class="sr-hero" aria-labelledby="sr-geo-hero-title">
+    <div class="sr-hero-grid">
+      <div class="sr-hero-copy">
+        <span class="sr-badge">GEO / AI-поиск · Руководство 2026–2027</span>
+        <h1 id="sr-geo-hero-title"><?php echo esc_html($page_title); ?></h1>
+        <p class="sr-lead">Пошаговая система оптимизации сайта, контента и бренда под генеративную выдачу. Разбираем, как алгоритмы ChatGPT, Яндекс Алисы, Google Gemini и Perplexity выбирают источники для цитирования и как превратить упоминания в нейросетях в целевые заявки.</p>
+        <div class="sr-meta">
+          <span>Автор: <strong>Илья Ливенцев</strong> (18 лет в SEO, ТОП-100 специалистов Яндекса)</span>
+          <span>Обновлено: 25.12.2026</span>
+          <span>Время чтения: ~8 мин</span>
+        </div>
+      </div>
+      <div class="sr-hero-diagram" role="img" aria-label="Схема: сайт seorost.ru через RAG и Schema.org попадает в ответы ChatGPT, Алисы, Gemini и Perplexity">
+        <svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <defs>
+            <linearGradient id="srGeoLink" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#22d3ee"/>
+            </linearGradient>
+          </defs>
+          <rect class="sr-geo-flow-node" x="118" y="8" width="124" height="44" rx="10"/>
+          <text class="sr-geo-flow-text" x="180" y="28" text-anchor="middle">seorost.ru</text>
+          <text class="sr-geo-flow-sub" x="180" y="42" text-anchor="middle">контент + E-E-A-T</text>
+          <path d="M180 52 L180 78" stroke="url(#srGeoLink)" stroke-width="2" class="sr-geo-dash"/>
+          <rect class="sr-geo-flow-node sr-geo-pulse" x="102" y="82" width="72" height="40" rx="8"/>
+          <text class="sr-geo-flow-text" x="138" y="106" text-anchor="middle">RAG</text>
+          <rect class="sr-geo-flow-node sr-geo-pulse" x="186" y="82" width="72" height="40" rx="8"/>
+          <text class="sr-geo-flow-text" x="222" y="100" text-anchor="middle">Schema</text>
+          <text class="sr-geo-flow-sub" x="222" y="114" text-anchor="middle">.org</text>
+          <path d="M138 122 L94 168 M222 122 L266 168 M180 122 L180 168" stroke="url(#srGeoLink)" stroke-width="1.8" fill="none" class="sr-geo-dash"/>
+          <g class="sr-geo-pulse">
+            <rect class="sr-geo-flow-node" x="12" y="172" width="76" height="36" rx="8"/>
+            <text class="sr-geo-flow-text" x="50" y="194" text-anchor="middle">ChatGPT</text>
+            <rect class="sr-geo-flow-node" x="98" y="172" width="76" height="36" rx="8"/>
+            <text class="sr-geo-flow-text" x="136" y="194" text-anchor="middle">Алиса</text>
+            <rect class="sr-geo-flow-node" x="184" y="172" width="76" height="36" rx="8"/>
+            <text class="sr-geo-flow-text" x="222" y="194" text-anchor="middle">Gemini</text>
+            <rect class="sr-geo-flow-node" x="270" y="172" width="76" height="36" rx="8"/>
+            <text class="sr-geo-flow-text" x="308" y="194" text-anchor="middle">Perplexity</text>
+          </g>
+          <path d="M50 208 L50 248 M136 208 L136 248 M222 208 L222 248 M308 208 L308 248" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <rect x="40" y="252" width="280" height="36" rx="10" fill="#0ea5e9" fill-opacity=".15" stroke="#38bdf8"/>
+          <text class="sr-geo-flow-text" x="180" y="274" text-anchor="middle" fill="#e0f2fe">Цитата бренда в ответе ИИ</text>
+        </svg>
+      </div>
     </div>
   </section>
 
@@ -238,6 +303,40 @@ body.sr-page .sr-toc a:hover{color:#1d4ed8!important}
         <li><strong>Google Gemini / AI Overviews:</strong> работает на базе индекса Google, Knowledge Graph, структурированных данных Schema.org и сигналов доверия E-E-A-T.</li>
         <li><strong>Perplexity:</strong> сочетает собственный индекс (<code>PerplexityBot</code>) с живым веб-поиском и особенно ценит свежие даты обновления, таблицы сравнения и конкретные цифры с указанием автора.</li>
       </ul>
+
+      <section class="sr-geo-ready" id="sr-geo-readiness" aria-labelledby="sr-geo-ready-title">
+        <h3 id="sr-geo-ready-title">Мини-чек-лист готовности сайта к GEO</h3>
+        <p class="sr-geo-ready-lead">Отметьте, что уже сделано: процент считается сразу. Шесть базовых пунктов совпадают с планом внедрения ниже.</p>
+        <div class="sr-geo-ready-bar" aria-hidden="true"><span id="sr-geo-ready-fill"></span></div>
+        <p class="sr-geo-ready-score" id="sr-geo-ready-score" aria-live="polite">Готовность: 0%</p>
+        <ul class="sr-geo-ready-list">
+          <li class="sr-geo-ready-item">
+            <button type="button" class="sr-geo-toggle" id="sr-geo-t1" role="switch" aria-checked="false" aria-labelledby="sr-geo-l1"></button>
+            <label class="sr-geo-ready-label" id="sr-geo-l1" for="sr-geo-t1">AI-краулеры разрешены в <code>robots.txt</code> (OAI-SearchBot, PerplexityBot, Google-Extended, YandexBot, Bingbot)</label>
+          </li>
+          <li class="sr-geo-ready-item">
+            <button type="button" class="sr-geo-toggle" id="sr-geo-t2" role="switch" aria-checked="false" aria-labelledby="sr-geo-l2"></button>
+            <label class="sr-geo-ready-label" id="sr-geo-l2" for="sr-geo-t2">JSON-LD Schema.org: Organization, Person, Article, FAQPage, BreadcrumbList</label>
+          </li>
+          <li class="sr-geo-ready-item">
+            <button type="button" class="sr-geo-toggle" id="sr-geo-t3" role="switch" aria-checked="false" aria-labelledby="sr-geo-l3"></button>
+            <label class="sr-geo-ready-label" id="sr-geo-l3" for="sr-geo-t3">После каждого H2 — прямой ответ с цифрами в первых 2–3 предложениях</label>
+          </li>
+          <li class="sr-geo-ready-item">
+            <button type="button" class="sr-geo-toggle" id="sr-geo-t4" role="switch" aria-checked="false" aria-labelledby="sr-geo-l4"></button>
+            <label class="sr-geo-ready-label" id="sr-geo-l4" for="sr-geo-t4">Есть уникальные таблицы, кейсы и методология с метриками</label>
+          </li>
+          <li class="sr-geo-ready-item">
+            <button type="button" class="sr-geo-toggle" id="sr-geo-t5" role="switch" aria-checked="false" aria-labelledby="sr-geo-l5"></button>
+            <label class="sr-geo-ready-label" id="sr-geo-l5" for="sr-geo-t5">Единый цифровой след бренда (карты, отзывы, NAP, отраслевые профили)</label>
+          </li>
+          <li class="sr-geo-ready-item">
+            <button type="button" class="sr-geo-toggle" id="sr-geo-t6" role="switch" aria-checked="false" aria-labelledby="sr-geo-l6"></button>
+            <label class="sr-geo-ready-label" id="sr-geo-l6" for="sr-geo-t6">Индексация: Яндекс Вебмастер + IndexNow, GSC и Bing Webmaster Tools</label>
+          </li>
+        </ul>
+        <a class="sr-btn sr-geo-ready-cta" href="https://seorost.ru/#contacts">Заказать консультацию по GEO</a>
+      </section>
 
       <h2 id="checklist">Пошаговый план внедрения GEO на сайте</h2>
       <ol>
@@ -305,6 +404,29 @@ body.sr-page .sr-toc a:hover{color:#1d4ed8!important}
 <footer class="sr-footer">
   © 2010–2026 Илья Ливенцев — частный SEO-специалист · <a href="mailto:livencev@yandex.ru">livencev@yandex.ru</a> · <a href="tel:+79161270635">+7 (916) 127-06-35</a> · <a href="https://t.me/livencev" target="_blank" rel="noopener">@livencev</a>
 </footer>
+<script>
+(function(){
+  var toggles=document.querySelectorAll('.sr-page .sr-geo-toggle');
+  var fill=document.getElementById('sr-geo-ready-fill');
+  var score=document.getElementById('sr-geo-ready-score');
+  if(!toggles.length||!fill||!score)return;
+  function update(){
+    var on=0;
+    toggles.forEach(function(b){if(b.getAttribute('aria-checked')==='true')on++;});
+    var pct=Math.round(on/toggles.length*100);
+    fill.style.width=pct+'%';
+    score.textContent='Готовность: '+pct+'%';
+  }
+  toggles.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var next=btn.getAttribute('aria-checked')!=='true';
+      btn.setAttribute('aria-checked',next?'true':'false');
+      update();
+    });
+  });
+  update();
+})();
+</script>
 <?php wp_footer(); ?>
 </body>
 </html>
