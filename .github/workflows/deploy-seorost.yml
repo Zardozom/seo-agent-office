@@ -4,11 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Mode: check (test connection only) or deploy (upload page-*.php)"
+        description: "Mode: sync-site (fetch live site snapshot), check (test connection), deploy (upload page-*.php + create WP pages)"
         required: true
-        default: "check"
+        default: "sync-site"
         type: choice
         options:
+          - sync-site
           - check
           - deploy
   push:
@@ -17,6 +18,9 @@ on:
     paths:
       - "projects/seorost/pages/**"
 
+permissions:
+  contents: write
+
 jobs:
   seorost-sync:
     runs-on: ubuntu-latest
@@ -24,10 +28,94 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Sync live site snapshot & check WP REST API
+        if: inputs.mode == 'sync-site'
+        env:
+          WP_USER: ${{ secrets.SEOROST_WP_APP_USER }}
+          WP_PASS: ${{ secrets.SEOROST_WP_APP_PASSWORD }}
+        run: |
+          python3 - << 'PYEOF'
+          import base64, datetime, html, json, os, re, urllib.request, urllib.error
+
+          ts = datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
+          url = f"https://seorost.ru/?nocache={int(datetime.datetime.utcnow().timestamp())}"
+          req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (SEOROST-Sync/1.0)", "Cache-Control": "no-cache"})
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              raw_html = resp.read().decode("utf-8", errors="replace")
+
+          title_m = re.search(r"<title[^>]*>(.*?)</title>", raw_html, re.S | re.I)
+          title = html.unescape(title_m.group(1).strip()) if title_m else ""
+          desc_m = re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']', raw_html, re.S | re.I)
+          desc = html.unescape(desc_m.group(1).strip()) if desc_m else ""
+
+          cleaned = re.sub(r"<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", raw_html, flags=re.S | re.I)
+          cleaned = re.sub(r"</(p|div|h1|h2|h3|h4|li|tr|section|article|header|footer|br)>", "\n", cleaned, flags=re.I)
+          cleaned = re.sub(r"<[^>]+>", " ", cleaned)
+          cleaned = html.unescape(cleaned)
+          lines = [re.sub(r"\s+", " ", ln).strip() for ln in cleaned.splitlines()]
+          lines = [ln for ln in lines if ln]
+
+          wp_status = "Secrets SEOROST_WP_APP_USER / SEOROST_WP_APP_PASSWORD not set"
+          wp_pages_md = []
+          wp_user = os.environ.get("WP_USER", "").strip()
+          wp_pass = os.environ.get("WP_PASS", "").strip()
+          if wp_user and wp_pass:
+              token = base64.b64encode(f"{wp_user}:{wp_pass}".encode()).decode()
+              headers = {"Authorization": f"Basic {token}", "User-Agent": "SEOROST-Sync/1.0"}
+              try:
+                  r = urllib.request.Request("https://seorost.ru/wp-json/wp/v2/users/me", headers=headers)
+                  with urllib.request.urlopen(r, timeout=20) as resp:
+                      me = json.loads(resp.read().decode("utf-8"))
+                  wp_status = f"OK (authenticated as: {me.get('name', wp_user)}, id={me.get('id')})"
+                  rp = urllib.request.Request("https://seorost.ru/wp-json/wp/v2/pages?per_page=100&status=publish,draft", headers=headers)
+                  with urllib.request.urlopen(rp, timeout=20) as resp:
+                      pages = json.loads(resp.read().decode("utf-8"))
+                  for p in pages:
+                      wp_pages_md.append(f"- `{p.get('slug')}` ({p.get('status')}): {html.unescape(p.get('title', {}).get('rendered', ''))} — {p.get('link')}")
+              except Exception as e:
+                  wp_status = f"ERROR: {e}"
+
+          out = [
+              "# Live Snapshot — seorost.ru",
+              "",
+              f"- **Снято:** {ts}",
+              f"- **Title:** {title}",
+              f"- **Meta Description:** {desc}",
+              f"- **WP REST API:** {wp_status}",
+              "",
+              "## Существующие страницы WordPress",
+              *(wp_pages_md if wp_pages_md else ["- (нет данных)"]),
+              "",
+              "## Актуальный текст главной страницы (без кэша)",
+              "",
+              "\n".join(lines[:400]),
+              ""
+          ]
+          os.makedirs("projects/seorost", exist_ok=True)
+          with open("projects/seorost/live-snapshot.md", "w", encoding="utf-8") as f:
+              f.write("\n".join(out))
+          print("Snapshot written. WP REST:", wp_status)
+          PYEOF
+
+      - name: Commit live snapshot to repository
+        if: inputs.mode == 'sync-site'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add projects/seorost/live-snapshot.md
+          if git diff --cached --quiet; then
+            echo "No changes in live-snapshot.md"
+          else
+            git commit -m "chore(seorost): update live site snapshot"
+            git push
+          fi
+
       - name: Install lftp
+        if: github.event_name == 'push' || inputs.mode == 'check' || inputs.mode == 'deploy'
         run: sudo apt-get update && sudo apt-get install -y lftp
 
       - name: Validate required secrets
+        if: github.event_name == 'push' || inputs.mode == 'check' || inputs.mode == 'deploy'
         env:
           FTP_HOST: ${{ secrets.SEOROST_FTP_HOST }}
           FTP_USER: ${{ secrets.SEOROST_FTP_USER }}
@@ -43,6 +131,7 @@ jobs:
           echo "All 4 required SEOROST secrets are present."
 
       - name: Check connection & list theme directory (SFTP -> FTP fallback)
+        if: github.event_name == 'push' || inputs.mode == 'check' || inputs.mode == 'deploy'
         env:
           FTP_HOST: ${{ secrets.SEOROST_FTP_HOST }}
           FTP_USER: ${{ secrets.SEOROST_FTP_USER }}
@@ -87,3 +176,53 @@ jobs:
             lftp -u "$FTP_USER","$FTP_PASS" "ftp://$FTP_HOST" -e "set ftp:ssl-allow no; cd '$THEME_PATH'; lcd projects/seorost/pages; mput page-*.php; bye"
           fi
           echo "Deploy completed via $PROTOCOL."
+
+      - name: Ensure WordPress pages exist via REST API
+        if: github.event_name == 'push' || inputs.mode == 'deploy'
+        env:
+          WP_USER: ${{ secrets.SEOROST_WP_APP_USER }}
+          WP_PASS: ${{ secrets.SEOROST_WP_APP_PASSWORD }}
+        run: |
+          python3 - << 'PYEOF'
+          import base64, glob, json, os, re, urllib.request
+
+          wp_user = os.environ.get("WP_USER", "").strip()
+          wp_pass = os.environ.get("WP_PASS", "").strip()
+          if not wp_user or not wp_pass:
+              print("WP REST credentials not set, skipping page creation.")
+              raise SystemExit(0)
+
+          files = sorted(glob.glob("projects/seorost/pages/page-*.php"))
+          if not files:
+              print("No page-*.php files to sync.")
+              raise SystemExit(0)
+
+          token = base64.b64encode(f"{wp_user}:{wp_pass}".encode()).decode()
+          headers = {
+              "Authorization": f"Basic {token}",
+              "Content-Type": "application/json",
+              "User-Agent": "SEOROST-Deploy/1.0"
+          }
+
+          for path in files:
+              fname = os.path.basename(path)
+              slug = fname[len("page-"):-len(".php")]
+              with open(path, "r", encoding="utf-8", errors="replace") as f:
+                  content = f.read(4000)
+              m = re.search(r"SEOROST_TITLE:\s*(.+?)(?:\*/|\n)", content)
+              title = m.group(1).strip() if m else slug.replace("-", " ").capitalize()
+
+              check_url = f"https://seorost.ru/wp-json/wp/v2/pages?slug={slug}&status=publish,draft,private"
+              req = urllib.request.Request(check_url, headers=headers)
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  existing = json.loads(resp.read().decode("utf-8"))
+
+              if existing:
+                  print(f"Page /{slug}/ already exists (id={existing[0]['id']}, status={existing[0]['status']}).")
+              else:
+                  payload = json.dumps({"title": title, "slug": slug, "status": "publish", "content": ""}).encode("utf-8")
+                  creq = urllib.request.Request("https://seorost.ru/wp-json/wp/v2/pages", data=payload, headers=headers, method="POST")
+                  with urllib.request.urlopen(creq, timeout=20) as resp:
+                      created = json.loads(resp.read().decode("utf-8"))
+                  print(f"Created page /{slug}/ (id={created['id']}, url={created.get('link')}).")
+          PYEOF
