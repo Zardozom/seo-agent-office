@@ -17,6 +17,7 @@
 - Устранена системная ошибка контраста CSS (перенос `<style>` после `wp_head()` + изоляция `.sr-page` от Astra/Elementor), подключены `llms.txt` и авто-IndexNow (Яндекс + Bing/ChatGPT), зафиксировано разделение ролей Perplexity + Grok Build/Grok Bot (Composer 2.5) для анимаций и браузерного QA.
 - Исправлены контраст кнопок в CTA-блоке (`body.sr-page a.sr-btn` / `a.sr-btn-sec` -> белый текст) и перенос длинных строк в правом блоке «Содержание» (`page-geo-prodvizhenie-v-neirosetyah.php`).
 - Страница GEO: интерактивная SVG-схема в hero (RAG + Schema.org → ChatGPT, Алиса, Gemini, Perplexity), мини-чек-лист готовности (6 переключателей, %), `shared/cloud-agent-resilience.md` против обрывов Cloud Agent. Коммит `5b176fe`.
+- **Прод:** auto-deploy Actions [#51702370158](https://github.com/Zardozom/seo-agent-office/actions/runs/51702370158) на https://seorost.ru/geo-prodvizhenie-v-neirosetyah/ — браузерный QA (desktop/mobile, переключатели 0→100%, WCAG, без горизонтального скролла страницы).
 
 ## 2026-12-24
 - Создан форк исходного репозитория [skorohodovromaclaude920-jpg/seo-agent-office](https://github.com/skorohodovromaclaude920-jpg/seo-agent-office) в [Zardozom/seo-agent-office](https://github.com/Zardozom/seo-agent-office).
