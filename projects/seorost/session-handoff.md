@@ -1,14 +1,13 @@
 # Session Handoff — SEOROST (seorost.ru)
 
 - **Дата обновления:** 2026-12-25
-- **Статус:** Страница GEO на проде с hero-SVG (Алина), интерактивным чек-листом (Борис) и пройденным браузерным QA (Макс). Deploy GitHub Actions run #9 — success (`5b176fe`).
+- **Статус:** Статья #1 (`geo-prodvizhenie-v-neirosetyah`) опубликована, исправлена и доработана Grok Build (`grok_done`). Внедрена схема автономной синхронизации `T+0 (10:00) → T+1ч (11:00) → T+2ч (12:00)` и согласован график выпуска 12 статей.
 
 ## Что сделано
-- Исправлены `page-geo-prodvizhenie-v-neirosetyah.php` и `page-blog.php` — теперь светлая контрастная тема не перебивается Astra/Elementor.
-- Добавлены `projects/seorost/root/llms.txt` и `projects/seorost/root/seorost-indexnow-2026.txt`.
-- В `.github/workflows/deploy-seorost.yml` добавлена выгрузка `root/*` в корень сайта и авто-POST в `yandex.com/indexnow` и `api.indexnow.org/indexnow`.
-- В `projects/seorost/site-profile.md` зафиксировано распределение ролей: Perplexity (SEO, текст, сборка, деплой, индексация) + Grok Build/Grok Bot Composer 2.5 (анимации Алины/Бориса и браузерный QA Макса).
+- Прописаны точные даты/время (`scheduled_at`) в `projects/seorost/content-plan.json`.
+- Созданы `projects/seorost/grok-tasks.md` (очередь задач для Grok Build) и `projects/seorost/PIPELINE-SYNC.md` (регламент синхронизации и план перехода на ежедневный выпуск).
 
 ## Следующий шаг
-1. Статья #2 в очереди: `stoimost-seo-prodvizheniya-saita` (по `content-plan.json`).
-2. По желанию: поджать мобильный header/cookie-баннер (не блокирует GEO-релиз).
+1. Поставить расписание в Grok Build (Пн/Ср/Пт 11:00 МСК) по промпту из `projects/seorost/PIPELINE-SYNC.md`.
+2. **28.12.2026 в 10:00 МСК** — выпуск статьи #2 (`stoimost-seo-prodvizheniya-saita`).
+3. **09–10.01.2027** — контрольная проверка индексации первых 5–6 статей и решение о переходе на 5 статей/неделю (с 11.01) → ежедневно (с 25.01).

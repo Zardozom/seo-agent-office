@@ -2,6 +2,16 @@
   "site": "seorost",
   "url": "https://seorost.ru/",
   "region_id": 225,
+  "timezone": "Europe/Moscow",
+  "schedule_policy": {
+    "phase_1_warmup": "Пн/Ср/Пт в 10:00 МСК (статьи #1–#5, 25.12.2026 — 06.01.2027), проверка индексации после 5-й статьи",
+    "phase_2_scale": "После проверки первых 5 статей (ориентировочно с 11.01.2027) — переход на 5 статей/неделю или 1 статья ежедневно при успешной индексации",
+    "sync_windows_msk": {
+      "t0_perplexity_publish": "10:00",
+      "t1_grok_build_animation_qa": "11:00",
+      "t2_perplexity_verify": "12:00"
+    }
+  },
   "updated_at": "2026-12-25",
   "items": [
     {
@@ -11,7 +21,8 @@
       "cluster": "GEO / AI",
       "primary_keyword": "geo продвижение",
       "wordstat_rf": 4187,
-      "status": "published",
+      "scheduled_at": "2026-12-25T10:00:00+03:00",
+      "status": "grok_done",
       "published_at": "2026-12-25"
     },
     {
@@ -21,6 +32,7 @@
       "cluster": "Коммерция / Цены",
       "primary_keyword": "seo продвижение сайта цена",
       "wordstat_rf": 613,
+      "scheduled_at": "2026-12-28T10:00:00+03:00",
       "status": "planned"
     },
     {
@@ -30,6 +42,7 @@
       "cluster": "Выбор подрядчика",
       "primary_keyword": "seo продвижение сайта заказать",
       "wordstat_rf": 1727,
+      "scheduled_at": "2026-12-30T10:00:00+03:00",
       "status": "planned"
     },
     {
@@ -39,6 +52,7 @@
       "cluster": "SEO-аудит",
       "primary_keyword": "seo аудит сайта",
       "wordstat_rf": 7004,
+      "scheduled_at": "2027-01-04T10:00:00+03:00",
       "status": "planned"
     },
     {
@@ -48,6 +62,7 @@
       "cluster": "Яндекс SEO",
       "primary_keyword": "seo продвижение сайта в яндексе",
       "wordstat_rf": 460,
+      "scheduled_at": "2027-01-06T10:00:00+03:00",
       "status": "planned"
     },
     {
@@ -57,6 +72,7 @@
       "cluster": "Гео / Москва",
       "primary_keyword": "seo продвижение сайта москва",
       "wordstat_rf": 1224,
+      "scheduled_at": "2027-01-08T10:00:00+03:00",
       "status": "planned"
     },
     {
@@ -66,6 +82,7 @@
       "cluster": "Молодые сайты",
       "primary_keyword": "seo продвижение сайта самостоятельно",
       "wordstat_rf": 191,
+      "scheduled_at": "2027-01-11T10:00:00+03:00",
       "status": "planned"
     },
     {
@@ -75,6 +92,7 @@
       "cluster": "Ниши / Услуги",
       "primary_keyword": "seo продвижение сайта компании",
       "wordstat_rf": 272,
+      "scheduled_at": "2027-01-13T10:00:00+03:00",
       "status": "planned"
     },
     {
@@ -84,6 +102,7 @@
       "cluster": "Ниши / Недвижимость",
       "primary_keyword": "seo для агентств недвижимости",
       "wordstat_rf": null,
+      "scheduled_at": "2027-01-15T10:00:00+03:00",
       "status": "planned"
     },
     {
@@ -93,6 +112,7 @@
       "cluster": "CMS / Битрикс",
       "primary_keyword": "seo продвижение сайтов на битрикс",
       "wordstat_rf": null,
+      "scheduled_at": "2027-01-18T10:00:00+03:00",
       "status": "planned"
     },
     {
@@ -102,6 +122,7 @@
       "cluster": "Ниши / SaaS",
       "primary_keyword": "seo продвижение для saas",
       "wordstat_rf": null,
+      "scheduled_at": "2027-01-20T10:00:00+03:00",
       "status": "planned"
     },
     {
@@ -111,6 +132,7 @@
       "cluster": "GEO / AI",
       "primary_keyword": "что входит в geo продвижение",
       "wordstat_rf": 55,
+      "scheduled_at": "2027-01-22T10:00:00+03:00",
       "status": "planned"
     }
   ]

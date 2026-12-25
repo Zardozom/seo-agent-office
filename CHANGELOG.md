@@ -16,8 +16,7 @@
 - Актуализирован `projects/seorost/site-profile.md` по `live-snapshot.md` (`от 59,9 тыс. ₽`, `18 лет опыта`, `ТОП-100 Яндекса`, `Max`), опубликованы хаб [page-blog.php](projects/seorost/pages/page-blog.php) и 1-я статья [page-geo-prodvizhenie-v-neirosetyah.php](projects/seorost/pages/page-geo-prodvizhenie-v-neirosetyah.php).
 - Устранена системная ошибка контраста CSS (перенос `<style>` после `wp_head()` + изоляция `.sr-page` от Astra/Elementor), подключены `llms.txt` и авто-IndexNow (Яндекс + Bing/ChatGPT), зафиксировано разделение ролей Perplexity + Grok Build/Grok Bot (Composer 2.5) для анимаций и браузерного QA.
 - Исправлены контраст кнопок в CTA-блоке (`body.sr-page a.sr-btn` / `a.sr-btn-sec` -> белый текст) и перенос длинных строк в правом блоке «Содержание» (`page-geo-prodvizhenie-v-neirosetyah.php`).
-- Страница GEO: интерактивная SVG-схема в hero (RAG + Schema.org → ChatGPT, Алиса, Gemini, Perplexity), мини-чек-лист готовности (6 переключателей, %), `shared/cloud-agent-resilience.md` против обрывов Cloud Agent. Коммит `5b176fe`.
-- **Прод:** auto-deploy Actions [#51702370158](https://github.com/Zardozom/seo-agent-office/actions/runs/51702370158) на https://seorost.ru/geo-prodvizhenie-v-neirosetyah/ — браузерный QA (desktop/mobile, переключатели 0→100%, WCAG, без горизонтального скролла страницы).
+- Внедрён регламент автономной синхронизации Perplexity ↔ Grok Build (`T+0 / T+1ч / T+2ч`): обновлены `content-plan.json` (точные даты `scheduled_at` и план выхода на ежедневный темп), созданы `grok-tasks.md` и `PIPELINE-SYNC.md`.
 
 ## 2026-12-24
 - Создан форк исходного репозитория [skorohodovromaclaude920-jpg/seo-agent-office](https://github.com/skorohodovromaclaude920-jpg/seo-agent-office) в [Zardozom/seo-agent-office](https://github.com/Zardozom/seo-agent-office).
