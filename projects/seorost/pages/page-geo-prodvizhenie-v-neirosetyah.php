@@ -95,23 +95,24 @@ $page_url   = 'https://seorost.ru/geo-prodvizhenie-v-neirosetyah/';
 </script>
 <?php wp_head(); ?>
 <style id="seorost-isolated-css">
-/* Изолированные стили SEOROST: идут ПОСЛЕ wp_head(), чтобы Astra и Elementor не перебивали контраст */
 body.sr-page{margin:0!important;padding:0!important;background:#f8fafc!important;color:#111827!important;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif!important;line-height:1.72!important;font-size:17px!important}
 .sr-page *{box-sizing:border-box}
-.sr-page a{color:#1d4ed8!important;text-decoration:none}
-.sr-page a:hover{text-decoration:underline}
+.sr-page a{text-decoration:none}
+.sr-article a:not(.sr-btn):not(.sr-btn-sec),.sr-bread a,.sr-footer a{color:#1d4ed8!important}
+.sr-article a:not(.sr-btn):not(.sr-btn-sec):hover,.sr-bread a:hover,.sr-footer a:hover{text-decoration:underline}
 .sr-header{position:sticky;top:0;z-index:30;background:#0f172a!important;border-bottom:1px solid rgba(255,255,255,.12)}
 body.admin-bar .sr-header{top:32px}
 .sr-header-inner{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.sr-logo{font-weight:800;font-size:20px;color:#ffffff!important;letter-spacing:.4px}
-.sr-logo span{color:#38bdf8!important}
+body.sr-page a.sr-logo{font-weight:800;font-size:20px;color:#ffffff!important;letter-spacing:.4px}
+body.sr-page a.sr-logo span{color:#38bdf8!important}
 .sr-nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
-.sr-nav a{color:#cbd5e1!important;font-weight:500}
-.sr-nav a:hover{color:#ffffff!important}
-.sr-btn{display:inline-block;background:linear-gradient(135deg,#2563eb,#06b6d4)!important;color:#ffffff!important;font-weight:700!important;padding:10px 18px;border-radius:10px;text-decoration:none!important;border:none}
+body.sr-page .sr-nav a{color:#cbd5e1!important;font-weight:500}
+body.sr-page .sr-nav a:hover{color:#ffffff!important}
+body.sr-page a.sr-btn{display:inline-block;background:linear-gradient(135deg,#2563eb,#06b6d4)!important;color:#ffffff!important;font-weight:700!important;padding:11px 20px;border-radius:10px;text-decoration:none!important;border:none}
+body.sr-page a.sr-btn-sec{display:inline-block;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12)!important;color:#ffffff!important;padding:11px 20px;border-radius:10px;font-weight:600!important;text-decoration:none!important}
+body.sr-page a.sr-btn-sec:hover{background:rgba(255,255,255,.2)!important}
 .sr-wrap{max-width:1080px;margin:0 auto;padding:32px 20px 80px}
 .sr-bread{font-size:14px;color:#64748b!important;margin-bottom:18px}
-.sr-bread a{color:#2563eb!important}
 .sr-hero{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%)!important;border-radius:20px;padding:36px 32px;margin-bottom:32px;box-shadow:0 12px 32px rgba(15,23,42,.12)}
 .sr-badge{display:inline-block;background:rgba(56,189,248,.18)!important;color:#7dd3fc!important;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:14px}
 .sr-hero h1{font-size:clamp(26px,3.8vw,40px)!important;line-height:1.22!important;margin:0 0 16px!important;color:#ffffff!important;font-weight:800!important;text-transform:none!important}
@@ -120,7 +121,7 @@ body.admin-bar .sr-header{top:32px}
 .sr-meta strong{color:#ffffff!important}
 .sr-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;align-items:start}
 @media(max-width:900px){.sr-grid{grid-template-columns:1fr}}
-.sr-article{background:#ffffff!important;border:1px solid #e2e8f0;border-radius:18px;padding:32px;box-shadow:0 4px 18px rgba(15,23,42,.04)}
+.sr-article{background:#ffffff!important;border:1px solid #e2e8f0;border-radius:18px;padding:32px;box-shadow:0 4px 18px rgba(15,23,42,.04);min-width:0}
 .sr-article h2{font-size:26px!important;line-height:1.3!important;margin:34px 0 14px!important;color:#0f172a!important;font-weight:800!important;scroll-margin-top:96px;text-transform:none!important}
 .sr-article h2:first-child{margin-top:0!important}
 .sr-article h3{font-size:20px!important;margin:22px 0 10px!important;color:#1e293b!important;font-weight:700!important}
@@ -136,19 +137,18 @@ body.admin-bar .sr-header{top:32px}
 .sr-article th,.sr-article td{padding:13px 15px;text-align:left;border-bottom:1px solid #e2e8f0;color:#1f2937!important}
 .sr-article th{background:#f1f5f9!important;color:#0f172a!important;font-weight:700!important}
 .sr-cta{background:linear-gradient(135deg,#0f172a,#1e3a8a)!important;border-radius:16px;padding:28px;margin:34px 0;color:#ffffff!important}
-.sr-cta h3{margin:0 0 10px!important;font-size:22px!important;color:#ffffff!important}
-.sr-cta p{color:#e2e8f0!important;margin:0 0 16px!important}
+.sr-cta h3{margin:0 0 10px!important;font-size:22px!important;color:#ffffff!important;text-transform:none!important}
+.sr-cta p{color:#e2e8f0!important;margin:0 0 18px!important}
 .sr-cta strong{color:#ffffff!important}
 .sr-cta-actions{display:flex;gap:12px;flex-wrap:wrap}
-.sr-btn-sec{display:inline-block;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1)!important;color:#ffffff!important;padding:10px 18px;border-radius:10px;font-weight:600;text-decoration:none!important}
 .sr-faq details{background:#f8fafc!important;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px;margin-bottom:12px}
 .sr-faq summary{cursor:pointer;font-weight:700;color:#0f172a!important;font-size:17px}
 .sr-faq p{margin:12px 0 0!important;color:#334155!important}
-.sr-toc{position:sticky;top:92px;background:#ffffff!important;border:1px solid #e2e8f0;border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(15,23,42,.04)}
+.sr-toc{position:sticky;top:92px;background:#ffffff!important;border:1px solid #e2e8f0;border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(15,23,42,.04);overflow:hidden}
 .sr-toc h3{margin:0 0 12px!important;font-size:14px!important;text-transform:uppercase;letter-spacing:.6px;color:#2563eb!important;font-weight:800!important}
-.sr-toc ul{list-style:none!important;padding:0!important;margin:0!important;display:flex;flex-direction:column;gap:9px;font-size:14px}
-.sr-toc a{color:#334155!important;font-weight:500}
-.sr-toc a:hover{color:#1d4ed8!important}
+.sr-toc ul{list-style:none!important;padding:0!important;margin:0!important;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.4}
+body.sr-page .sr-toc a{display:block;color:#334155!important;font-weight:500;white-space:normal!important;overflow-wrap:break-word!important;word-break:break-word}
+body.sr-page .sr-toc a:hover{color:#1d4ed8!important}
 .sr-footer{border-top:1px solid #e2e8f0;background:#ffffff;padding:28px 20px;text-align:center;font-size:14px;color:#64748b!important}
 </style>
 </head>

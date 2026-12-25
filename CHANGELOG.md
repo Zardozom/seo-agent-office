@@ -15,6 +15,7 @@
 - Подключение GitHub Actions → Beget успешно проверено; в [.github/workflows/deploy-seorost.yml](.github/workflows/deploy-seorost.yml) добавлены режим `sync-site` (автоснимок живого сайта в `projects/seorost/live-snapshot.md`) и автосоздание страниц WordPress через REST API.
 - Актуализирован `projects/seorost/site-profile.md` по `live-snapshot.md` (`от 59,9 тыс. ₽`, `18 лет опыта`, `ТОП-100 Яндекса`, `Max`), опубликованы хаб [page-blog.php](projects/seorost/pages/page-blog.php) и 1-я статья [page-geo-prodvizhenie-v-neirosetyah.php](projects/seorost/pages/page-geo-prodvizhenie-v-neirosetyah.php).
 - Устранена системная ошибка контраста CSS (перенос `<style>` после `wp_head()` + изоляция `.sr-page` от Astra/Elementor), подключены `llms.txt` и авто-IndexNow (Яндекс + Bing/ChatGPT), зафиксировано разделение ролей Perplexity + Grok Build/Grok Bot (Composer 2.5) для анимаций и браузерного QA.
+- Исправлены контраст кнопок в CTA-блоке (`body.sr-page a.sr-btn` / `a.sr-btn-sec` -> белый текст) и перенос длинных строк в правом блоке «Содержание» (`page-geo-prodvizhenie-v-neirosetyah.php`).
 
 ## 2026-12-24
 - Создан форк исходного репозитория [skorohodovromaclaude920-jpg/seo-agent-office](https://github.com/skorohodovromaclaude920-jpg/seo-agent-office) в [Zardozom/seo-agent-office](https://github.com/Zardozom/seo-agent-office).
