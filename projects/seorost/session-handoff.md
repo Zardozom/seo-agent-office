@@ -1,13 +1,15 @@
 # Session Handoff — SEOROST (seorost.ru)
 
 - **Дата обновления:** 2026-12-25
-- **Статус:** Подключение к Beget по SFTP/FTP подтверждено (прогон #3 зелёный). Добавлены секреты WP REST API (`SEOROST_WP_APP_USER`, `SEOROST_WP_APP_PASSWORD`) и режим `sync-site` в `.github/workflows/deploy-seorost.yml`.
+- **Статус:** Опубликованы хаб `/blog/` и 1-я статья `/geo-prodvizhenie-v-neirosetyah/` (автодеплой через GitHub Actions → Beget SFTP + WP REST API).
 
 ## Что сделано
-- Настроен и проверен доступ GitHub Actions → Beget (формат Beget зафиксирован в `Zardozom/perplexity-rules/GLOBAL_RULES.md`).
-- Добавлен режим `sync-site` в `.github/workflows/deploy-seorost.yml` для автоматического снятия свежего снимка `https://seorost.ru/` и списка страниц WP в `projects/seorost/live-snapshot.md`.
-- Добавлено автосоздание страниц WordPress через REST API при деплое `projects/seorost/pages/page-*.php`.
+- Прочитан свежий `projects/seorost/live-snapshot.md` (`WP REST API: OK`).
+- Обновлён `projects/seorost/site-profile.md` актуальными цифрами (`от 59,9 тыс. ₽`, `18 лет опыта`, `ТОП-100 специалистов Яндекса`, `Max`).
+- Опубликованы `projects/seorost/pages/page-blog.php` и `projects/seorost/pages/page-geo-prodvizhenie-v-neirosetyah.php`.
+- В `projects/seorost/content-plan.json` статья #1 отмечена как `published`.
 
 ## Следующий шаг
-1. Запустить `Deploy SEOROST (WordPress)` в режиме `sync-site` для получения `projects/seorost/live-snapshot.md` и проверки WP REST API.
-2. Обновить `projects/seorost/site-profile.md` по свежим данным из `live-snapshot.md` и запустить первую статью `geo-prodvizhenie-v-neirosetyah`.
+1. Проверить живые URL: https://seorost.ru/blog/ и https://seorost.ru/geo-prodvizhenie-v-neirosetyah/.
+2. Настроить автоматический IndexNow (Яндекс + Bing) и `llms.txt` в корне сайта.
+3. Через 2–3 дня (по согласованному темпу 2–3 статьи/неделю) выпустить статью #2: `stoimost-seo-prodvizheniya-saita`.
