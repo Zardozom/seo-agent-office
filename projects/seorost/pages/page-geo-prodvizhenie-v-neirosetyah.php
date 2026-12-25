@@ -8,7 +8,6 @@ if (!defined('ABSPATH')) { exit; }
 $page_title = 'GEO-продвижение сайта в нейросетях: как попасть в ответы ChatGPT, Алисы и Gemini';
 $page_desc  = 'Практическое руководство по GEO-продвижению сайта в 2026–2027 году: как оптимизировать контент, структуру и бренд под ответы ChatGPT, Яндекс Алисы, Gemini и Perplexity. Опыт Ильи Ливенцева.';
 $page_url   = 'https://seorost.ru/geo-prodvizhenie-v-neirosetyah/';
-$pub_date   = '2026-12-25';
 ?>
 <!DOCTYPE html>
 <html lang="ru">
@@ -94,56 +93,66 @@ $pub_date   = '2026-12-25';
   ]
 }
 </script>
-<style>
-:root{--bg:#0b1020;--surface:#121933;--card:#172042;--text:#eaf0ff;--muted:#9fb0d8;--accent:#4f8cff;--accent2:#22d3ee;--border:rgba(255,255,255,.1);--max:1040px}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:17px}
-a{color:var(--accent2);text-decoration:none}
-a:hover{text-decoration:underline}
-.sr-header{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-.sr-header-inner{max-width:var(--max);margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.sr-logo{font-weight:800;font-size:19px;color:#fff;letter-spacing:.3px}
-.sr-logo span{color:var(--accent2)}
+<?php wp_head(); ?>
+<style id="seorost-isolated-css">
+/* Изолированные стили SEOROST: идут ПОСЛЕ wp_head(), чтобы Astra и Elementor не перебивали контраст */
+body.sr-page{margin:0!important;padding:0!important;background:#f8fafc!important;color:#111827!important;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif!important;line-height:1.72!important;font-size:17px!important}
+.sr-page *{box-sizing:border-box}
+.sr-page a{color:#1d4ed8!important;text-decoration:none}
+.sr-page a:hover{text-decoration:underline}
+.sr-header{position:sticky;top:0;z-index:30;background:#0f172a!important;border-bottom:1px solid rgba(255,255,255,.12)}
+body.admin-bar .sr-header{top:32px}
+.sr-header-inner{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sr-logo{font-weight:800;font-size:20px;color:#ffffff!important;letter-spacing:.4px}
+.sr-logo span{color:#38bdf8!important}
 .sr-nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
-.sr-nav a{color:var(--muted)}
-.sr-nav a:hover{color:#fff}
-.sr-btn{display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#071021!important;font-weight:700;padding:10px 18px;border-radius:10px;text-decoration:none!important}
-.sr-wrap{max-width:var(--max);margin:0 auto;padding:36px 20px 80px}
-.sr-bread{font-size:14px;color:var(--muted);margin-bottom:18px}
-.sr-hero{background:radial-gradient(circle at top right,rgba(79,140,255,.22),transparent 55%),var(--surface);border:1px solid var(--border);border-radius:20px;padding:36px 32px;margin-bottom:32px}
-.sr-badge{display:inline-block;background:rgba(34,211,238,.14);color:var(--accent2);font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:14px}
-h1{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:0 0 16px;color:#fff}
-.sr-lead{font-size:19px;color:#cdd8f6;margin:0 0 22px}
-.sr-meta{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.sr-nav a{color:#cbd5e1!important;font-weight:500}
+.sr-nav a:hover{color:#ffffff!important}
+.sr-btn{display:inline-block;background:linear-gradient(135deg,#2563eb,#06b6d4)!important;color:#ffffff!important;font-weight:700!important;padding:10px 18px;border-radius:10px;text-decoration:none!important;border:none}
+.sr-wrap{max-width:1080px;margin:0 auto;padding:32px 20px 80px}
+.sr-bread{font-size:14px;color:#64748b!important;margin-bottom:18px}
+.sr-bread a{color:#2563eb!important}
+.sr-hero{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%)!important;border-radius:20px;padding:36px 32px;margin-bottom:32px;box-shadow:0 12px 32px rgba(15,23,42,.12)}
+.sr-badge{display:inline-block;background:rgba(56,189,248,.18)!important;color:#7dd3fc!important;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.sr-hero h1{font-size:clamp(26px,3.8vw,40px)!important;line-height:1.22!important;margin:0 0 16px!important;color:#ffffff!important;font-weight:800!important;text-transform:none!important}
+.sr-lead{font-size:18px!important;color:#e2e8f0!important;margin:0 0 22px!important}
+.sr-meta{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:#cbd5e1!important}
+.sr-meta strong{color:#ffffff!important}
 .sr-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;align-items:start}
 @media(max-width:900px){.sr-grid{grid-template-columns:1fr}}
-.sr-toc{position:sticky;top:76px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px}
-.sr-toc h3{margin:0 0 12px;font-size:15px;text-transform:uppercase;letter-spacing:.6px;color:var(--accent2)}
-.sr-toc ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:14px}
-.sr-toc a{color:var(--muted)}
-.sr-toc a:hover{color:#fff}
-.sr-article h2{font-size:26px;line-height:1.3;margin:38px 0 14px;color:#fff;scroll-margin-top:84px}
-.sr-article h3{font-size:20px;margin:24px 0 10px;color:#dfe8ff}
-.sr-article p{margin:0 0 16px;color:#d6e0f8}
-.sr-article ul,.sr-article ol{margin:0 0 18px;padding-left:22px;color:#d6e0f8}
-.sr-article li{margin-bottom:8px}
-.sr-callout{background:var(--card);border-left:4px solid var(--accent2);border-radius:12px;padding:18px 20px;margin:22px 0}
-.sr-table-wrap{overflow-x:auto;margin:22px 0;border:1px solid var(--border);border-radius:14px}
-table{width:100%;border-collapse:collapse;background:var(--surface);font-size:15px}
-th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--border)}
-th{background:rgba(79,140,255,.14);color:#fff;font-weight:700}
-.sr-cta{background:linear-gradient(135deg,rgba(79,140,255,.22),rgba(34,211,238,.14));border:1px solid rgba(34,211,238,.35);border-radius:18px;padding:28px;margin:36px 0}
-.sr-cta h3{margin:0 0 10px;font-size:23px;color:#fff}
-.sr-cta-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
-.sr-btn-sec{display:inline-block;border:1px solid var(--border);background:var(--surface);color:#fff!important;padding:10px 18px;border-radius:10px;font-weight:600}
-.sr-faq details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:12px}
-.sr-faq summary{cursor:pointer;font-weight:700;color:#fff;font-size:17px}
-.sr-faq p{margin:12px 0 0}
-.sr-footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;font-size:14px;color:var(--muted)}
+.sr-article{background:#ffffff!important;border:1px solid #e2e8f0;border-radius:18px;padding:32px;box-shadow:0 4px 18px rgba(15,23,42,.04)}
+.sr-article h2{font-size:26px!important;line-height:1.3!important;margin:34px 0 14px!important;color:#0f172a!important;font-weight:800!important;scroll-margin-top:96px;text-transform:none!important}
+.sr-article h2:first-child{margin-top:0!important}
+.sr-article h3{font-size:20px!important;margin:22px 0 10px!important;color:#1e293b!important;font-weight:700!important}
+.sr-article p{margin:0 0 16px!important;color:#1f2937!important}
+.sr-article ul,.sr-article ol{margin:0 0 18px!important;padding-left:22px!important;color:#1f2937!important}
+.sr-article li{margin-bottom:8px;color:#1f2937!important}
+.sr-article strong{color:#0f172a!important}
+.sr-article code{background:#f1f5f9;color:#0f172a;padding:2px 6px;border-radius:6px;font-size:14px}
+.sr-callout{background:#eff6ff!important;border-left:4px solid #2563eb;border-radius:12px;padding:18px 20px;margin:22px 0;color:#1e3a8a!important}
+.sr-callout strong{color:#1e3a8a!important}
+.sr-table-wrap{overflow-x:auto;margin:22px 0;border:1px solid #cbd5e1;border-radius:12px}
+.sr-article table{width:100%;border-collapse:collapse;background:#ffffff!important;font-size:15px}
+.sr-article th,.sr-article td{padding:13px 15px;text-align:left;border-bottom:1px solid #e2e8f0;color:#1f2937!important}
+.sr-article th{background:#f1f5f9!important;color:#0f172a!important;font-weight:700!important}
+.sr-cta{background:linear-gradient(135deg,#0f172a,#1e3a8a)!important;border-radius:16px;padding:28px;margin:34px 0;color:#ffffff!important}
+.sr-cta h3{margin:0 0 10px!important;font-size:22px!important;color:#ffffff!important}
+.sr-cta p{color:#e2e8f0!important;margin:0 0 16px!important}
+.sr-cta strong{color:#ffffff!important}
+.sr-cta-actions{display:flex;gap:12px;flex-wrap:wrap}
+.sr-btn-sec{display:inline-block;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1)!important;color:#ffffff!important;padding:10px 18px;border-radius:10px;font-weight:600;text-decoration:none!important}
+.sr-faq details{background:#f8fafc!important;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.sr-faq summary{cursor:pointer;font-weight:700;color:#0f172a!important;font-size:17px}
+.sr-faq p{margin:12px 0 0!important;color:#334155!important}
+.sr-toc{position:sticky;top:92px;background:#ffffff!important;border:1px solid #e2e8f0;border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(15,23,42,.04)}
+.sr-toc h3{margin:0 0 12px!important;font-size:14px!important;text-transform:uppercase;letter-spacing:.6px;color:#2563eb!important;font-weight:800!important}
+.sr-toc ul{list-style:none!important;padding:0!important;margin:0!important;display:flex;flex-direction:column;gap:9px;font-size:14px}
+.sr-toc a{color:#334155!important;font-weight:500}
+.sr-toc a:hover{color:#1d4ed8!important}
+.sr-footer{border-top:1px solid #e2e8f0;background:#ffffff;padding:28px 20px;text-align:center;font-size:14px;color:#64748b!important}
 </style>
-<?php wp_head(); ?>
 </head>
-<body>
+<body class="sr-page">
 <header class="sr-header">
   <div class="sr-header-inner">
     <a class="sr-logo" href="https://seorost.ru/">SEO<span>ROST</span></a>

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Mode: sync-site (fetch live site snapshot), check (test connection), deploy (upload page-*.php + create WP pages)"
+        description: "Mode: sync-site (fetch live site snapshot), check (test connection), deploy (upload page-*.php + root + WP pages + IndexNow)"
         required: true
         default: "sync-site"
         type: choice
@@ -17,6 +17,7 @@ on:
       - main
     paths:
       - "projects/seorost/pages/**"
+      - "projects/seorost/root/**"
 
 permissions:
   contents: write
@@ -35,7 +36,7 @@ jobs:
           WP_PASS: ${{ secrets.SEOROST_WP_APP_PASSWORD }}
         run: |
           python3 - << 'PYEOF'
-          import base64, datetime, html, json, os, re, urllib.request, urllib.error
+          import base64, datetime, html, json, os, re, urllib.request
 
           ts = datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
           url = f"https://seorost.ru/?nocache={int(datetime.datetime.utcnow().timestamp())}"
@@ -158,7 +159,7 @@ jobs:
           echo "ERROR: Both SFTP and FTP connections failed."
           exit 1
 
-      - name: Deploy page-*.php templates
+      - name: Deploy page-*.php templates & root files (llms.txt, IndexNow key)
         if: github.event_name == 'push' || inputs.mode == 'deploy'
         env:
           FTP_HOST: ${{ secrets.SEOROST_FTP_HOST }}
@@ -166,18 +167,23 @@ jobs:
           FTP_PASS: ${{ secrets.SEOROST_FTP_PASSWORD }}
           THEME_PATH: ${{ secrets.SEOROST_WP_THEME_PATH }}
         run: |
-          if [ ! -d "projects/seorost/pages" ] || [ -z "$(ls -A projects/seorost/pages/page-*.php 2>/dev/null)" ]; then
-            echo "No page-*.php files found in projects/seorost/pages/. Nothing to deploy."
-            exit 0
+          if [ -d "projects/seorost/pages" ] && [ -n "$(ls -A projects/seorost/pages/page-*.php 2>/dev/null)" ]; then
+            if [ "$PROTOCOL" = "sftp" ]; then
+              lftp -u "$FTP_USER","$FTP_PASS" "sftp://$FTP_HOST" -e "set sftp:auto-confirm yes; cd '$THEME_PATH'; lcd projects/seorost/pages; mput page-*.php; bye"
+            else
+              lftp -u "$FTP_USER","$FTP_PASS" "ftp://$FTP_HOST" -e "set ftp:ssl-allow no; cd '$THEME_PATH'; lcd projects/seorost/pages; mput page-*.php; bye"
+            fi
           fi
-          if [ "$PROTOCOL" = "sftp" ]; then
-            lftp -u "$FTP_USER","$FTP_PASS" "sftp://$FTP_HOST" -e "set sftp:auto-confirm yes; cd '$THEME_PATH'; lcd projects/seorost/pages; mput page-*.php; bye"
-          else
-            lftp -u "$FTP_USER","$FTP_PASS" "ftp://$FTP_HOST" -e "set ftp:ssl-allow no; cd '$THEME_PATH'; lcd projects/seorost/pages; mput page-*.php; bye"
+          if [ -d "projects/seorost/root" ] && [ -n "$(ls -A projects/seorost/root/* 2>/dev/null)" ]; then
+            if [ "$PROTOCOL" = "sftp" ]; then
+              lftp -u "$FTP_USER","$FTP_PASS" "sftp://$FTP_HOST" -e "set sftp:auto-confirm yes; cd /; lcd projects/seorost/root; mput *; bye"
+            else
+              lftp -u "$FTP_USER","$FTP_PASS" "ftp://$FTP_HOST" -e "set ftp:ssl-allow no; cd /; lcd projects/seorost/root; mput *; bye"
+            fi
           fi
           echo "Deploy completed via $PROTOCOL."
 
-      - name: Ensure WordPress pages exist via REST API
+      - name: Ensure WordPress pages exist & ping IndexNow (Yandex + Bing/ChatGPT)
         if: github.event_name == 'push' || inputs.mode == 'deploy'
         env:
           WP_USER: ${{ secrets.SEOROST_WP_APP_USER }}
@@ -186,18 +192,12 @@ jobs:
           python3 - << 'PYEOF'
           import base64, glob, json, os, re, urllib.request
 
+          files = sorted(glob.glob("projects/seorost/pages/page-*.php"))
+          urls = ["https://seorost.ru/"]
+
           wp_user = os.environ.get("WP_USER", "").strip()
           wp_pass = os.environ.get("WP_PASS", "").strip()
-          if not wp_user or not wp_pass:
-              print("WP REST credentials not set, skipping page creation.")
-              raise SystemExit(0)
-
-          files = sorted(glob.glob("projects/seorost/pages/page-*.php"))
-          if not files:
-              print("No page-*.php files to sync.")
-              raise SystemExit(0)
-
-          token = base64.b64encode(f"{wp_user}:{wp_pass}".encode()).decode()
+          token = base64.b64encode(f"{wp_user}:{wp_pass}".encode()).decode() if (wp_user and wp_pass) else ""
           headers = {
               "Authorization": f"Basic {token}",
               "Content-Type": "application/json",
@@ -207,6 +207,9 @@ jobs:
           for path in files:
               fname = os.path.basename(path)
               slug = fname[len("page-"):-len(".php")]
+              urls.append(f"https://seorost.ru/{slug}/")
+              if not token:
+                  continue
               with open(path, "r", encoding="utf-8", errors="replace") as f:
                   content = f.read(4000)
               m = re.search(r"SEOROST_TITLE:\s*(.+?)(?:\*/|\n)", content)
@@ -216,13 +219,27 @@ jobs:
               req = urllib.request.Request(check_url, headers=headers)
               with urllib.request.urlopen(req, timeout=20) as resp:
                   existing = json.loads(resp.read().decode("utf-8"))
-
               if existing:
-                  print(f"Page /{slug}/ already exists (id={existing[0]['id']}, status={existing[0]['status']}).")
+                  print(f"Page /{slug}/ already exists (id={existing[0]['id']}).")
               else:
                   payload = json.dumps({"title": title, "slug": slug, "status": "publish", "content": ""}).encode("utf-8")
                   creq = urllib.request.Request("https://seorost.ru/wp-json/wp/v2/pages", data=payload, headers=headers, method="POST")
                   with urllib.request.urlopen(creq, timeout=20) as resp:
                       created = json.loads(resp.read().decode("utf-8"))
-                  print(f"Created page /{slug}/ (id={created['id']}, url={created.get('link')}).")
+                  print(f"Created page /{slug}/ (id={created['id']}).")
+
+          key = "seorost-indexnow-2026"
+          indexnow_body = json.dumps({
+              "host": "seorost.ru",
+              "key": key,
+              "keyLocation": f"https://seorost.ru/{key}.txt",
+              "urlList": urls
+          }).encode("utf-8")
+          for endpoint in ["https://yandex.com/indexnow", "https://api.indexnow.org/indexnow"]:
+              try:
+                  ireq = urllib.request.Request(endpoint, data=indexnow_body, headers={"Content-Type": "application/json; charset=utf-8"}, method="POST")
+                  with urllib.request.urlopen(ireq, timeout=20) as resp:
+                      print(f"IndexNow {endpoint} -> HTTP {resp.status}")
+              except Exception as e:
+                  print(f"IndexNow {endpoint} warning: {e}")
           PYEOF

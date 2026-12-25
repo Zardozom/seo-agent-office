@@ -1,15 +1,15 @@
 # Session Handoff — SEOROST (seorost.ru)
 
 - **Дата обновления:** 2026-12-25
-- **Статус:** Опубликованы хаб `/blog/` и 1-я статья `/geo-prodvizhenie-v-neirosetyah/` (автодеплой через GitHub Actions → Beget SFTP + WP REST API).
+- **Статус:** Исправлена системная ошибка контраста CSS (перенос `<style>` после `wp_head()` + изоляция от Astra/Elementor), подключены `llms.txt` и авто-IndexNow (Яндекс + Bing/ChatGPT), зафиксировано разделение ролей между Perplexity и Grok Build/Grok Bot (Composer 2.5).
 
 ## Что сделано
-- Прочитан свежий `projects/seorost/live-snapshot.md` (`WP REST API: OK`).
-- Обновлён `projects/seorost/site-profile.md` актуальными цифрами (`от 59,9 тыс. ₽`, `18 лет опыта`, `ТОП-100 специалистов Яндекса`, `Max`).
-- Опубликованы `projects/seorost/pages/page-blog.php` и `projects/seorost/pages/page-geo-prodvizhenie-v-neirosetyah.php`.
-- В `projects/seorost/content-plan.json` статья #1 отмечена как `published`.
+- Исправлены `page-geo-prodvizhenie-v-neirosetyah.php` и `page-blog.php` — теперь светлая контрастная тема не перебивается Astra/Elementor.
+- Добавлены `projects/seorost/root/llms.txt` и `projects/seorost/root/seorost-indexnow-2026.txt`.
+- В `.github/workflows/deploy-seorost.yml` добавлена выгрузка `root/*` в корень сайта и авто-POST в `yandex.com/indexnow` и `api.indexnow.org/indexnow`.
+- В `projects/seorost/site-profile.md` зафиксировано распределение ролей: Perplexity (SEO, текст, сборка, деплой, индексация) + Grok Build/Grok Bot Composer 2.5 (анимации Алины/Бориса и браузерный QA Макса).
 
 ## Следующий шаг
-1. Проверить живые URL: https://seorost.ru/blog/ и https://seorost.ru/geo-prodvizhenie-v-neirosetyah/.
-2. Настроить автоматический IndexNow (Яндекс + Bing) и `llms.txt` в корне сайта.
-3. Через 2–3 дня (по согласованному темпу 2–3 статьи/неделю) выпустить статью #2: `stoimost-seo-prodvizheniya-saita`.
+1. Проверить живые страницы https://seorost.ru/geo-prodvizhenie-v-neirosetyah/, https://seorost.ru/blog/, https://seorost.ru/llms.txt.
+2. Отдать в Grok Build / Grok Bot (Composer 2.5) ТЗ на добавление интерактивной анимации (Алина + Борис) в `page-geo-prodvizhenie-v-neirosetyah.php` и браузерный QA (Макс).
+3. Через 2–3 дня выпустить статью #2: `stoimost-seo-prodvizheniya-saita`.
