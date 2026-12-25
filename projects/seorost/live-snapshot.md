@@ -1,12 +1,17 @@
 # Live Snapshot — seorost.ru
 
-- **Снято:** 2026-12-25 00:55 UTC
+- **Снято:** 2026-12-25 01:01 UTC
 - **Title:** Главная - Илья Ливенцев - частный SEO специалист
 - **Meta Description:** 
-- **WP REST API:** Secrets SEOROST_WP_APP_USER / SEOROST_WP_APP_PASSWORD not set
+- **WP REST API:** OK (authenticated as: seorost, id=1)
 
 ## Существующие страницы WordPress
-- (нет данных)
+- `soglashenie` (publish): Пользовательское соглашение — https://seorost.ru/soglashenie/
+- `soglasie` (publish): Согласие на обработку персональных данных — https://seorost.ru/soglasie/
+- `spasibo-2` (publish): Спасибо 2 — https://seorost.ru/spasibo-2/
+- `spasibo-1` (publish): Спасибо 1 — https://seorost.ru/spasibo-1/
+- `glavnaya` (publish): Главная — https://seorost.ru/
+- `privacy-policy` (publish): Политика конфиденциальности — https://seorost.ru/privacy-policy/
 
 ## Актуальный текст главной страницы (без кэша)
 
