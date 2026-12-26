@@ -12,7 +12,7 @@
       "t2_perplexity_verify": "12:00"
     }
   },
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-26",
   "items": [
     {
       "id": 1,
@@ -22,7 +22,7 @@
       "primary_keyword": "geo продвижение",
       "wordstat_rf": 4187,
       "scheduled_at": "2026-12-25T10:00:00+03:00",
-      "status": "grok_done",
+      "status": "published_verified",
       "published_at": "2026-12-25"
     },
     {

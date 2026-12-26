@@ -1,13 +1,13 @@
 # Session Handoff — SEOROST (seorost.ru)
 
-- **Дата обновления:** 2026-12-25
-- **Статус:** Статья #1 (`geo-prodvizhenie-v-neirosetyah`) опубликована, исправлена и доработана Grok Build (`grok_done`). Внедрена схема автономной синхронизации `T+0 (10:00) → T+1ч (11:00) → T+2ч (12:00)` и согласован график выпуска 12 статей.
+- **Дата обновления:** 2026-12-26
+- **Статус:** Статья #1 (`geo-prodvizhenie-v-neirosetyah`) проверена контролем T+2 и переведена в `published_verified`. Следующая публикация — #2, 28.12.2026 10:00 МСК.
 
 ## Что сделано
-- Прописаны точные даты/время (`scheduled_at`) в `projects/seorost/content-plan.json`.
-- Созданы `projects/seorost/grok-tasks.md` (очередь задач для Grok Build) и `projects/seorost/PIPELINE-SYNC.md` (регламент синхронизации и план перехода на ежедневный выпуск).
+- 26.12.2026 проверен [page-geo-prodvizhenie-v-neirosetyah.php](projects/seorost/pages/page-geo-prodvizhenie-v-neirosetyah.php): `<style>` после `wp_head()`, анимация в `.sr-hero`, 6 переключателей и CTA `https://seorost.ru/#contacts`.
+- Живая страница [https://seorost.ru/geo-prodvizhenie-v-neirosetyah/](https://seorost.ru/geo-prodvizhenie-v-neirosetyah/) отдаёт 200 с теми же блоками.
 
 ## Следующий шаг
-1. Поставить расписание в Grok Build (Пн/Ср/Пт 11:00 МСК) по промпту из `projects/seorost/PIPELINE-SYNC.md`.
+1. Поставить расписание Grok Build (Пн/Ср/Пт 11:00 МСК), если оно ещё не включено в Cursor.
 2. **28.12.2026 в 10:00 МСК** — выпуск статьи #2 (`stoimost-seo-prodvizheniya-saita`).
-3. **09–10.01.2027** — контрольная проверка индексации первых 5–6 статей и решение о переходе на 5 статей/неделю (с 11.01) → ежедневно (с 25.01).
+3. **09–10.01.2027** — проверка индексации и решение о переходе на 5 статей/неделю с 11.01.2027.

@@ -9,6 +9,9 @@
 
 ---
 
+## 2026-12-26
+- Контроль T+2 (12:00 МСК): статья #1 [geo-prodvizhenie-v-neirosetyah](https://seorost.ru/geo-prodvizhenie-v-neirosetyah/) переведена из `grok_done` в `published_verified`. В [page-geo-prodvizhenie-v-neirosetyah.php](projects/seorost/pages/page-geo-prodvizhenie-v-neirosetyah.php) `<style id="seorost-isolated-css">` сразу после `wp_head()`; SVG-анимация в `.sr-hero` и чек-лист из 6 переключателей с CTA на месте. Индексацию не проверял: окно 09–10.01.2027 ещё не наступило.
+
 ## 2026-12-25
 - Инициализирован проект сайта [seorost.ru](https://seorost.ru/) в папке [projects/seorost/](projects/seorost/): созданы `site-profile.md`, `content-plan.json` (12 статей на основе первичной семантики Yandex Wordstat) и `session-handoff.md`.
 - Подтверждён стек [seorost.ru](https://seorost.ru/) (WordPress, Astra, Elementor, Yoast SEO, WP Rocket, открыт SSH), обновлён `projects/seorost/site-profile.md` и добавлен workflow деплоя [.github/workflows/deploy-seorost.yml](.github/workflows/deploy-seorost.yml).
