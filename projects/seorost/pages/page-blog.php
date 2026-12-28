@@ -58,6 +58,12 @@ body.admin-bar .sr-header{top:32px}
   <p class="sr-sub">Практические разборы, чек-листы и стратегии продвижения сайтов в Яндексе, Google и нейросетях (ChatGPT, Алиса, Gemini) от Ильи Ливенцева.</p>
 
   <section class="sr-cards">
+    <a class="sr-card" href="https://seorost.ru/stoimost-seo-prodvizheniya-saita/">
+      <span class="sr-tag">Цены / SEO</span>
+      <h2>Сколько стоит SEO-продвижение сайта в 2026–2027 году: из чего складывается бюджет</h2>
+      <p>Открытые прайсы, частотность Wordstat и состав месячной сметы: что входит в цену, что оплачивается отдельно и когда SEO не окупится.</p>
+      <span class="sr-card-meta">28.12.2026 · ~12 мин чтения</span>
+    </a>
     <a class="sr-card" href="https://seorost.ru/geo-prodvizhenie-v-neirosetyah/">
       <span class="sr-tag">GEO / AI-поиск</span>
       <h2>GEO-продвижение сайта в нейросетях: как попасть в ответы ChatGPT, Алисы и Gemini</h2>

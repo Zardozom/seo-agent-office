@@ -9,6 +9,9 @@
 
 ---
 
+## 2026-12-28
+- T+0: статья #2 [stoimost-seo-prodvizheniya-saita](projects/seorost/pages/page-stoimost-seo-prodvizheniya-saita.php) написана и переведена в `ready_for_grok`. Карточка добавлена в [page-blog.php](projects/seorost/pages/page-blog.php), ТЗ для Grok — в [grok-tasks.md](projects/seorost/grok-tasks.md). Wordstat РФ по «seo продвижение сайта цена» обновлён с 613 до 502 (съём 28.12.2026). Анимацию не добавлял: её делает Grok.
+
 ## 2026-12-26
 - Контроль T+2 (12:00 МСК): статья #1 [geo-prodvizhenie-v-neirosetyah](https://seorost.ru/geo-prodvizhenie-v-neirosetyah/) переведена из `grok_done` в `published_verified`. В [page-geo-prodvizhenie-v-neirosetyah.php](projects/seorost/pages/page-geo-prodvizhenie-v-neirosetyah.php) `<style id="seorost-isolated-css">` сразу после `wp_head()`; SVG-анимация в `.sr-hero` и чек-лист из 6 переключателей с CTA на месте. Индексацию не проверял: окно 09–10.01.2027 ещё не наступило.
 

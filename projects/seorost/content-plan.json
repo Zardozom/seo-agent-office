@@ -12,7 +12,7 @@
       "t2_perplexity_verify": "12:00"
     }
   },
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-28",
   "items": [
     {
       "id": 1,
@@ -31,9 +31,10 @@
       "title": "Сколько стоит SEO-продвижение сайта в 2026–2027 году: из чего складывается бюджет",
       "cluster": "Коммерция / Цены",
       "primary_keyword": "seo продвижение сайта цена",
-      "wordstat_rf": 613,
+      "wordstat_rf": 502,
+      "wordstat_checked_at": "2026-12-28",
       "scheduled_at": "2026-12-28T10:00:00+03:00",
-      "status": "planned"
+      "status": "ready_for_grok"
     },
     {
       "id": 3,
