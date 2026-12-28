@@ -10,6 +10,7 @@
 ---
 
 ## 2026-12-28
+- Кэш WP Rocket для страниц `page-*.php` теперь сбрасывается в [.github/workflows/deploy-seorost.yml](.github/workflows/deploy-seorost.yml) после выгрузки шаблона и отдельным режимом `purge-cache`. Канонический URL статьи #2 отдавал HTML от 10:34 МСК, без анимации.
 - T+0: статья #2 [stoimost-seo-prodvizheniya-saita](projects/seorost/pages/page-stoimost-seo-prodvizheniya-saita.php) написана и переведена в `ready_for_grok`. Карточка добавлена в [page-blog.php](projects/seorost/pages/page-blog.php), ТЗ для Grok — в [grok-tasks.md](projects/seorost/grok-tasks.md). Wordstat РФ по «seo продвижение сайта цена» обновлён с 613 до 502 (съём 28.12.2026). Анимацию не добавлял: её делает Grok.
 
 ## 2026-12-26

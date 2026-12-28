@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Mode: sync-site (fetch live site snapshot), check (test connection), deploy (upload page-*.php + root + WP pages + IndexNow)"
+        description: "Mode: sync-site (fetch live site snapshot), check (test connection), deploy (upload page-*.php + root + WP pages + IndexNow), purge-cache (delete WP Rocket HTML for page-*.php slugs)"
         required: true
         default: "sync-site"
         type: choice
@@ -12,6 +12,7 @@ on:
           - sync-site
           - check
           - deploy
+          - purge-cache
   push:
     branches:
       - main
@@ -112,11 +113,11 @@ jobs:
           fi
 
       - name: Install lftp
-        if: github.event_name == 'push' || inputs.mode == 'check' || inputs.mode == 'deploy'
+        if: github.event_name == 'push' || inputs.mode == 'check' || inputs.mode == 'deploy' || inputs.mode == 'purge-cache'
         run: sudo apt-get update && sudo apt-get install -y lftp
 
       - name: Validate required secrets
-        if: github.event_name == 'push' || inputs.mode == 'check' || inputs.mode == 'deploy'
+        if: github.event_name == 'push' || inputs.mode == 'check' || inputs.mode == 'deploy' || inputs.mode == 'purge-cache'
         env:
           FTP_HOST: ${{ secrets.SEOROST_FTP_HOST }}
           FTP_USER: ${{ secrets.SEOROST_FTP_USER }}
@@ -132,7 +133,7 @@ jobs:
           echo "All 4 required SEOROST secrets are present."
 
       - name: Check connection & list theme directory (SFTP -> FTP fallback)
-        if: github.event_name == 'push' || inputs.mode == 'check' || inputs.mode == 'deploy'
+        if: github.event_name == 'push' || inputs.mode == 'check' || inputs.mode == 'deploy' || inputs.mode == 'purge-cache'
         env:
           FTP_HOST: ${{ secrets.SEOROST_FTP_HOST }}
           FTP_USER: ${{ secrets.SEOROST_FTP_USER }}
@@ -158,6 +159,76 @@ jobs:
           fi
           echo "ERROR: Both SFTP and FTP connections failed."
           exit 1
+
+      - name: Purge WP Rocket HTML for article pages
+        if: github.event_name == 'push' || inputs.mode == 'deploy' || inputs.mode == 'purge-cache'
+        env:
+          FTP_HOST: ${{ secrets.SEOROST_FTP_HOST }}
+          FTP_USER: ${{ secrets.SEOROST_FTP_USER }}
+          FTP_PASS: ${{ secrets.SEOROST_FTP_PASSWORD }}
+          THEME_PATH: ${{ secrets.SEOROST_WP_THEME_PATH }}
+        run: |
+          set -euo pipefail
+          export SLUGS="$(ls projects/seorost/pages/page-*.php | xargs -n1 basename | sed 's/^page-//; s/\.php$//')"
+          python3 - << 'PY'
+          import os, subprocess, sys
+          theme = os.environ["THEME_PATH"].rstrip("/")
+          protocol = os.environ.get("PROTOCOL", "sftp")
+          user = os.environ["FTP_USER"]
+          password = os.environ["FTP_PASS"]
+          open_url = ("sftp://" if protocol == "sftp" else "ftp://") + os.environ["FTP_HOST"]
+          slugs = [s for s in os.environ.get("SLUGS", "").split() if s]
+          opts = "set sftp:auto-confirm yes; " if protocol == "sftp" else "set ftp:ssl-allow no; "
+          opts += "set net:timeout 20; set net:max-retries 2; set cmd:fail-exit yes; "
+          parent = theme
+          candidates = []
+          for _ in range(4):
+              parent = os.path.dirname(parent)
+              if not parent or parent == "/":
+                  break
+              candidates.append(parent + "/cache/wp-rocket")
+
+          def run(script):
+              proc = subprocess.run(
+                  ["lftp", "-u", f"{user},{password}", open_url, "-e", opts + script + " bye"],
+                  text=True, capture_output=True,
+              )
+              return proc.returncode, proc.stdout, proc.stderr
+
+          rocket = None
+          listing = ""
+          for path in candidates:
+              code, out, err = run("cls -1 '" + path + "'; ")
+              if code == 0:
+                  rocket = path
+                  listing = out
+                  print("WP Rocket cache dir found, entries:", len(out.splitlines()))
+                  break
+          if not rocket:
+              print("ERROR: wp-content/cache/wp-rocket not found above the theme path.")
+              sys.exit(1)
+          hosts = []
+          for line in listing.splitlines():
+              name = line.strip().rstrip("/")
+              if not name or name.startswith("cls:") or "/" in name:
+                  continue
+              hosts.append(name)
+          if not hosts:
+              print("ERROR: WP Rocket cache dir has no host folders.")
+              sys.exit(1)
+          failed = 0
+          for host_name in hosts:
+              for slug in slugs:
+                  target = rocket + "/" + host_name + "/" + slug
+                  code, _, err = run("rm -r -f '" + target + "'; ")
+                  print(f"purge {host_name}/{slug} rc={code}")
+                  if code != 0:
+                      failed += 1
+                      print(err.strip()[:200])
+          if failed:
+              sys.exit(1)
+          print(f"Purged {len(hosts) * len(slugs)} page-cache paths.")
+          PY
 
       - name: Deploy page-*.php templates & root files (llms.txt, IndexNow key)
         if: github.event_name == 'push' || inputs.mode == 'deploy'
