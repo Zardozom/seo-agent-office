@@ -34,7 +34,8 @@
       "wordstat_rf": 502,
       "wordstat_checked_at": "2026-12-28",
       "scheduled_at": "2026-12-28T10:00:00+03:00",
-      "status": "ready_for_grok"
+      "status": "grok_done",
+      "grok_done_at": "2026-12-28"
     },
     {
       "id": 3,

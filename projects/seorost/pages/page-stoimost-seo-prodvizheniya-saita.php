@@ -136,6 +136,34 @@ body.sr-page a.sr-btn-sec:hover{background:rgba(255,255,255,.2)!important}
 .sr-hero-diagram{width:100%;max-width:380px;margin:0 auto}
 .sr-hero-diagram svg{display:block;width:100%;height:auto;max-height:320px}
 @media(max-width:820px){.sr-hero-diagram{margin-top:8px}}
+.sr-price-layer{opacity:0;transform:translateY(6px);animation:srPriceLayerIn .55s ease forwards}
+.sr-price-layer-1{animation-delay:.12s}
+.sr-price-layer-2{animation-delay:.24s}
+.sr-price-layer-3{animation-delay:.36s}
+.sr-price-layer-4{animation-delay:.48s}
+.sr-price-layer-5{animation-delay:.6s}
+.sr-price-layer-6{animation-delay:.72s}
+.sr-price-layer-stroke{animation:srPriceLayerIn .55s ease forwards,srPriceStroke 2.4s ease-in-out .85s infinite}
+@keyframes srPriceLayerIn{to{opacity:1;transform:translateY(0)}}
+@keyframes srPriceStroke{0%,100%{stroke:#38bdf8;stroke-width:1}50%{stroke:#7dd3fc;stroke-width:2.2}}
+@media(prefers-reduced-motion:reduce){.sr-price-layer,.sr-price-layer-stroke{animation:none!important;opacity:1!important;transform:none!important;stroke:#38bdf8!important;stroke-width:1!important}}
+.sr-budget-picker{background:#f8fafc!important;border:1px solid #cbd5e1;border-radius:16px;padding:22px 20px;margin:28px 0}
+.sr-budget-picker h3{margin:0 0 6px!important;font-size:20px!important;color:#0f172a!important}
+.sr-budget-picker-lead{margin:0 0 18px!important;font-size:15px!important;color:#334155!important}
+.sr-budget-field{margin-bottom:16px}
+.sr-budget-field legend{font-size:14px;font-weight:700;color:#0f172a!important;margin-bottom:8px;padding:0}
+.sr-budget-options{display:flex;flex-wrap:wrap;gap:8px}
+.sr-budget-opt{position:relative}
+.sr-budget-opt input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+.sr-budget-opt span{display:inline-block;padding:9px 14px;border-radius:10px;border:2px solid #cbd5e1;background:#ffffff!important;color:#1f2937!important;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.sr-budget-opt input:checked+span{border-color:#2563eb;background:#eff6ff!important;color:#1e3a8a!important}
+.sr-budget-opt input:focus-visible+span{outline:3px solid #93c5fd;outline-offset:2px}
+.sr-budget-result{margin:18px 0 0;padding:16px 18px;border-radius:12px;background:#ffffff!important;border:1px solid #e2e8f0;color:#1f2937!important;font-size:16px;line-height:1.55}
+.sr-budget-result strong{color:#0f172a!important}
+.sr-budget-result p{margin:0!important;color:#334155!important}
+.sr-budget-result a{color:#1d4ed8!important;text-decoration:underline}
+.sr-budget-cta{margin-top:16px}
+@media(max-width:480px){.sr-wrap{padding:24px 14px 64px}.sr-hero{padding:24px 18px}.sr-article{padding:22px 16px}.sr-header-inner{padding:12px 14px}.sr-budget-opt span{font-size:13px;padding:8px 10px}}
 .sr-badge{display:inline-block;background:rgba(56,189,248,.18)!important;color:#7dd3fc!important;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:14px}
 .sr-hero h1{font-size:clamp(26px,3.8vw,40px)!important;line-height:1.22!important;margin:0 0 16px!important;color:#ffffff!important;font-weight:800!important;text-transform:none!important}
 .sr-lead{font-size:18px!important;color:#e2e8f0!important;margin:0 0 22px!important}
@@ -210,23 +238,23 @@ body.sr-page .sr-toc a:hover{color:#1d4ed8!important}
         </div>
       </div>
       <div class="sr-hero-diagram" role="img" aria-label="Схема состава месячного бюджета SEO: аудит, семантика, техника, контент, внешние факторы и GEO">
-        <!-- GROK_ALINA: анимировать эту статичную схему в .sr-hero. Без библиотек. На мобиле схема остаётся под текстом. -->
+        <!-- GROK_ALINA -->
         <svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" focusable="false">
-          <rect x="28" y="16" width="304" height="36" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+          <rect class="sr-price-layer sr-price-layer-stroke" x="28" y="16" width="304" height="36" rx="8" fill="#1e293b" stroke="#38bdf8"/>
           <text x="180" y="39" text-anchor="middle" fill="#f8fafc" font-size="13" font-family="inherit" font-weight="700">Месяц SEO: 6 слоёв сметы</text>
-          <rect x="48" y="68" width="264" height="28" rx="6" fill="#0ea5e9"/>
+          <rect class="sr-price-layer sr-price-layer-1 sr-price-layer-stroke" x="48" y="68" width="264" height="28" rx="6" fill="#0ea5e9" stroke="#38bdf8"/>
           <text x="180" y="87" text-anchor="middle" fill="#f8fafc" font-size="12" font-family="inherit">1. Аудит и приоритеты</text>
-          <rect x="48" y="102" width="240" height="28" rx="6" fill="#2563eb"/>
+          <rect class="sr-price-layer sr-price-layer-2 sr-price-layer-stroke" x="48" y="102" width="240" height="28" rx="6" fill="#2563eb" stroke="#38bdf8"/>
           <text x="168" y="121" text-anchor="middle" fill="#f8fafc" font-size="12" font-family="inherit">2. Семантика и структура</text>
-          <rect x="48" y="136" width="216" height="28" rx="6" fill="#1d4ed8"/>
+          <rect class="sr-price-layer sr-price-layer-3 sr-price-layer-stroke" x="48" y="136" width="216" height="28" rx="6" fill="#1d4ed8" stroke="#38bdf8"/>
           <text x="156" y="155" text-anchor="middle" fill="#f8fafc" font-size="12" font-family="inherit">3. Технические правки</text>
-          <rect x="48" y="170" width="192" height="28" rx="6" fill="#0369a1"/>
+          <rect class="sr-price-layer sr-price-layer-4 sr-price-layer-stroke" x="48" y="170" width="192" height="28" rx="6" fill="#0369a1" stroke="#38bdf8"/>
           <text x="144" y="189" text-anchor="middle" fill="#f8fafc" font-size="12" font-family="inherit">4. Страницы и тексты</text>
-          <rect x="48" y="204" width="168" height="28" rx="6" fill="#0f766e"/>
+          <rect class="sr-price-layer sr-price-layer-5 sr-price-layer-stroke" x="48" y="204" width="168" height="28" rx="6" fill="#0f766e" stroke="#38bdf8"/>
           <text x="132" y="223" text-anchor="middle" fill="#f8fafc" font-size="12" font-family="inherit">5. Внешний контур</text>
-          <rect x="48" y="238" width="144" height="28" rx="6" fill="#b45309"/>
+          <rect class="sr-price-layer sr-price-layer-6 sr-price-layer-stroke" x="48" y="238" width="144" height="28" rx="6" fill="#b45309" stroke="#38bdf8"/>
           <text x="120" y="257" text-anchor="middle" fill="#f8fafc" font-size="12" font-family="inherit">6. GEO / ответы ИИ</text>
-          <text x="206" y="278" fill="#94a3b8" font-size="11" font-family="inherit">ширина — не доля бюджета</text>
+          <text x="206" y="278" fill="#cbd5e1" font-size="11" font-family="inherit">ширина — не доля бюджета</text>
         </svg>
       </div>
     </div>
@@ -423,7 +451,28 @@ body.sr-page .sr-toc a:hover{color:#1d4ed8!important}
       </div>
       <p>Практический вывод. Если вам прислали 25 000 ₽ за «интернет-магазин в Москве под ключ», в смете почти наверняка нет часов на фильтры, карточки и внедрение. Если за лендинг в одном городе просят 200 000 ₽, попросите помесячный список работ: наценка агентства бывает оправдана командой, но не названием тарифа.</p>
 
-      <!-- GROK_BORIS: интерактивный переключатель вилки (тип сайта × регион × конкуренция) на основе таблиц выше. Итог — диапазон текстом, не одна «точная цена». CTA: https://seorost.ru/#contacts. Не подменять таблицы калькулятором и не ставить display:block на table. -->
+      <!-- GROK_BORIS -->
+      <section class="sr-budget-picker" id="sr-budget-picker" aria-labelledby="sr-budget-picker-title">
+        <h3 id="sr-budget-picker-title">Вилка бюджета по типу сайта и конкуренции</h3>
+        <p class="sr-budget-picker-lead">Не калькулятор «одной цены»: только диапазоны из таблиц выше — прайс UR5 и оценки dev-all. Тексты, ссылки и разработка часто сверху.</p>
+        <fieldset class="sr-budget-field">
+          <legend>Тип проекта</legend>
+          <div class="sr-budget-options" role="radiogroup" aria-label="Тип проекта">
+            <label class="sr-budget-opt"><input type="radio" name="sr-budget-type" value="services" checked><span>Сайт услуг, один регион</span></label>
+            <label class="sr-budget-opt"><input type="radio" name="sr-budget-type" value="multicity"><span>Несколько городов</span></label>
+            <label class="sr-budget-opt"><input type="radio" name="sr-budget-type" value="shop"><span>Интернет-магазин</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="sr-budget-field">
+          <legend>Конкуренция в нише</legend>
+          <div class="sr-budget-options" role="radiogroup" aria-label="Конкуренция">
+            <label class="sr-budget-opt"><input type="radio" name="sr-budget-comp" value="calm" checked><span>Спокойная</span></label>
+            <label class="sr-budget-opt"><input type="radio" name="sr-budget-comp" value="high"><span>Высокая</span></label>
+          </div>
+        </fieldset>
+        <div class="sr-budget-result" id="sr-budget-result" aria-live="polite"></div>
+        <a class="sr-btn sr-budget-cta" href="https://seorost.ru/#contacts">Запросить смету под ваш URL</a>
+      </section>
 
       <h2 id="models">Модели оплаты: где цифра врёт</h2>
       <p><strong>Самая частая модель в замере UR5 — фиксированная плата в месяц за объём работ, а не за позицию.</strong> Оплата за трафик и за топ встречаются, но не заменяют абонент. В том же замере одно агентство берёт 74 500 ₽ плюс 1 ₽ за посетителя: итог растёт вместе с визитами, и заранее его не назвать. Другое пишет оплату за топ-10 от 60 480 ₽, третье — оплату за заявки от 45 000 ₽.</p>
@@ -532,6 +581,35 @@ body.sr-page .sr-toc a:hover{color:#1d4ed8!important}
 <footer class="sr-footer">
   © 2010–2026 Илья Ливенцев — частный SEO-специалист · <a href="mailto:livencev@yandex.ru">livencev@yandex.ru</a> · <a href="tel:+79161270635">+7 (916) 127-06-35</a> · <a href="https://t.me/livencev" target="_blank" rel="noopener">@livencev</a>
 </footer>
+<script>
+(function(){
+  var result=document.getElementById('sr-budget-result');
+  if(!result)return;
+  var ranges={
+    services:{
+      calm:{lo:'45 000',hi:'70 000',note:'Порог <a href="https://ur5.ru/skolko-stoit-prodvizhenie-sajta">UR5</a> от 45 000 ₽ для сайта услуг до 50 страниц плюс оценка малого бизнеса 30 000–70 000 ₽ в разборе <a href="https://dev-all.ru/blog/srednyaya-stoimost-prodvizheniya-2026/">dev-all</a>.'},
+      high:{lo:'70 000',hi:'150 000',note:'Коридор среднего бизнеса по <a href="https://dev-all.ru/blog/srednyaya-stoimost-prodvizheniya-2026/">dev-all</a> (октябрь 2026), без учёта текстов и ссылок.'}
+    },
+    multicity:{
+      calm:{lo:'70 000',hi:'90 000',note:'Старт нескольких городов — от 70 000 ₽/мес в <a href="https://ur5.ru/skolko-stoit-prodvizhenie-sajta">прайсе UR5</a>; верхняя граница — ориентир до каталога магазина в той же таблице.'},
+      high:{lo:'90 000',hi:'150 000',note:'Сочетание прайса UR5 для магазина (от 90 000 ₽) и коридора среднего бизнеса в <a href="https://dev-all.ru/blog/srednyaya-stoimost-prodvizheniya-2026/">dev-all</a>.'}
+    },
+    shop:{
+      calm:{lo:'90 000',hi:'150 000',note:'Нижняя граница — <a href="https://ur5.ru/skolko-stoit-prodvizhenie-sajta">UR5</a> (категории, фильтры, карточки); верх — оценка среднего бизнеса и магазина в <a href="https://dev-all.ru/blog/srednyaya-stoimost-prodvizheniya-2026/">dev-all</a>.'},
+      high:{lo:'150 000',hi:'500 000',note:'Диапазон высокой конкуренции и крупного проекта по <a href="https://dev-all.ru/blog/srednyaya-stoimost-prodvizheniya-2026/">dev-all</a>; ссылки и разработка часто отдельно.'}
+    }
+  };
+  function read(name){var el=document.querySelector('.sr-page input[name="'+name+'"]:checked');return el?el.value:'services';}
+  function render(){
+    var t=read('sr-budget-type'),c=read('sr-budget-comp'),row=ranges[t]&&ranges[t][c]?ranges[t][c]:ranges.services.calm;
+    result.innerHTML='<p><strong>Ориентир:</strong> '+row.lo+'–'+row.hi+' ₽ в месяц</p><p>'+row.note+'</p>';
+  }
+  document.querySelectorAll('.sr-page input[name="sr-budget-type"], .sr-page input[name="sr-budget-comp"]').forEach(function(inp){
+    inp.addEventListener('change',render);
+  });
+  render();
+})();
+</script>
 <?php wp_footer(); ?>
 </body>
 </html>
