@@ -20,7 +20,8 @@
    - GitHub Actions (`deploy-seorost.yml`) выгружает шаблон на Beget и IndexNow (Яндекс + Bing/ChatGPT).
 
 3. **T+2ч · 12:00 МСК (Perplexity Task — контроль):**
-   - Если `grok_done` — проверка, при необходимости `published_verified`, `CHANGELOG.md`, `session-handoff.md`.
+   - Если `grok_done` — проверка PHP и канонического URL. Если на URL старый кэш WP Rocket, Perplexity сам запускает `purge-cache` и перепроверяет страницу.
+   - Затем сразу `published_verified`, `CHANGELOG.md`, `session-handoff.md`. Подтверждение у пользователя не спрашивать: ему только отчёт и ссылка на коммит.
    - Если всё ещё `ready_for_grok` — уведомление о задержке Grok.
 
 ## Статусы `content-plan.json`
