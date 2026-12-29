@@ -25,12 +25,19 @@
       "status": "published_verified",
       "published_at": "2026-12-25",
       "monitoring": {
-        "indexing": {},
+        "indexing": {
+          "bing": {
+            "status": "indexed",
+            "http_status": 0,
+            "last_crawled": "/Date(-62135596800000)/"
+          },
+          "checked_at": "2026-12-29T23:37:15+00:00"
+        },
         "traffic_30d": {
           "yandex_search": 0,
           "google_search": 0,
           "ai_referrals": 0,
-          "checked_at": "2026-12-29T22:54:34+00:00"
+          "checked_at": "2026-12-29T23:37:15+00:00"
         }
       }
     },
@@ -47,12 +54,19 @@
       "grok_done_at": "2026-12-28",
       "published_at": "2026-12-28",
       "monitoring": {
-        "indexing": {},
+        "indexing": {
+          "bing": {
+            "status": "indexed",
+            "http_status": 0,
+            "last_crawled": "/Date(-62135596800000)/"
+          },
+          "checked_at": "2026-12-29T23:37:15+00:00"
+        },
         "traffic_30d": {
           "yandex_search": 0,
           "google_search": 0,
           "ai_referrals": 0,
-          "checked_at": "2026-12-29T22:54:34+00:00"
+          "checked_at": "2026-12-29T23:37:15+00:00"
         }
       }
     },
