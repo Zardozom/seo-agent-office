@@ -23,7 +23,16 @@
       "wordstat_rf": 4187,
       "scheduled_at": "2026-12-25T10:00:00+03:00",
       "status": "published_verified",
-      "published_at": "2026-12-25"
+      "published_at": "2026-12-25",
+      "monitoring": {
+        "indexing": {},
+        "traffic_30d": {
+          "yandex_search": 0,
+          "google_search": 0,
+          "ai_referrals": 0,
+          "checked_at": "2026-12-29T21:55:10+00:00"
+        }
+      }
     },
     {
       "id": 2,
@@ -36,7 +45,16 @@
       "scheduled_at": "2026-12-28T10:00:00+03:00",
       "status": "published_verified",
       "grok_done_at": "2026-12-28",
-      "published_at": "2026-12-28"
+      "published_at": "2026-12-28",
+      "monitoring": {
+        "indexing": {},
+        "traffic_30d": {
+          "yandex_search": 0,
+          "google_search": 0,
+          "ai_referrals": 0,
+          "checked_at": "2026-12-29T21:55:10+00:00"
+        }
+      }
     },
     {
       "id": 3,
