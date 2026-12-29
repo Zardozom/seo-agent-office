@@ -1,0 +1,68 @@
+name: Check Indexing, Traffic & GEO (All Projects)
+
+on:
+  schedule:
+    # Daily 13:00 MSK (10:00 UTC) — search engines + Metrika
+    - cron: '0 10 * * *'
+    # Mondays 13:30 MSK (10:30 UTC) — search engines + Metrika + AI/GEO
+    - cron: '30 10 * * 1'
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Project slug or 'all'"
+        required: true
+        default: "all"
+        type: string
+      run_geo:
+        description: "Run AI/GEO citation checks (--geo)"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  check-indexing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements-indexing.txt
+
+      - name: Run multi-project indexing & traffic check
+        env:
+          YANDEX_WEBMASTER_TOKEN: ${{ secrets.YANDEX_WEBMASTER_TOKEN }}
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+          YANDEX_METRIKA_TOKEN: ${{ secrets.YANDEX_METRIKA_TOKEN }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          PROJECT="${{ inputs.project || 'all' }}"
+          GEO_FLAG=""
+          if [ "${{ inputs.run_geo }}" = "true" ] || [ "${{ github.event.schedule }}" = "30 10 * * 1" ]; then
+            GEO_FLAG="--geo"
+          fi
+          python scripts/check_indexing.py --project "$PROJECT" $GEO_FLAG
+
+      - name: Commit updated content-plan.json and indexing-report.md
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/*/content-plan.json projects/*/indexing-report.md
+          if git diff --cached --quiet; then
+            echo "No monitoring changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(monitoring): update indexing & traffic reports [skip ci]"
+          git push origin main

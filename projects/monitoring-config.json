@@ -1,0 +1,20 @@
+{
+  "_comment": "Единый реестр проектов для автономного мониторинга индексации, трафика и GEO. Инструкция по добавлению нового сайта: projects/MONITORING.md",
+  "projects": [
+    {
+      "slug": "seorost",
+      "domain": "seorost.ru",
+      "base_url": "https://seorost.ru",
+      "url_template": "{base_url}/{slug}/",
+      "content_plan_path": "projects/seorost/content-plan.json",
+      "report_path": "projects/seorost/indexing-report.md",
+      "metrika_counter_id": "106197131",
+      "yandex_host_id": "https:seorost.ru:443",
+      "gsc_site_url": "sc-domain:seorost.ru",
+      "bing_site_url": "https://seorost.ru",
+      "indexnow_enabled": true,
+      "indexnow_key": "seorost-indexnow-2026",
+      "geo_check_enabled": true
+    }
+  ]
+}
