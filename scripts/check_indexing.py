@@ -69,13 +69,11 @@ def check_yandex_webmaster(
     session: requests.Session,
     token: str | None,
     host_id: str | None,
+    domain: str,
     urls: list[str],
 ) -> dict[str, Any]:
     if not token:
         log("  [Yandex Webmaster] SKIPPED (no secret: YANDEX_WEBMASTER_TOKEN)")
-        return {"skipped": True, "results": {}}
-    if not host_id:
-        log("  [Yandex Webmaster] SKIPPED (no yandex_host_id in config)")
         return {"skipped": True, "results": {}}
 
     headers = {"Authorization": f"OAuth {token}"}
@@ -91,9 +89,35 @@ def check_yandex_webmaster(
         log(f"  [Yandex Webmaster] ERROR fetching user_id: {exc}")
         return {"skipped": False, "error": str(exc), "results": {}}
 
-    encoded_host = urllib.parse.quote(host_id, safe="")
+    resolved_host = host_id
+    try:
+        h_resp = session.get(
+            f"https://api.webmaster.yandex.net/v4/user/{user_id}/hosts",
+            headers=headers,
+            timeout=REQUEST_TIMEOUT,
+        )
+        h_resp.raise_for_status()
+        hosts = h_resp.json().get("hosts", [])
+        host_ids = [h.get("host_id", "") for h in hosts]
+        if resolved_host not in host_ids:
+            domain_l = domain.lower().lstrip("www.")
+            for h in hosts:
+                hid = h.get("host_id", "")
+                ascii_url = (h.get("ascii_host_url") or "").lower()
+                if domain_l in hid.lower() or domain_l in ascii_url:
+                    resolved_host = hid
+                    log(f"  [Yandex Webmaster] Auto-resolved host_id: {resolved_host}")
+                    break
+    except Exception as exc:
+        log(f"  [Yandex Webmaster] WARNING listing hosts: {exc}")
+
+    if not resolved_host:
+        log("  [Yandex Webmaster] SKIPPED (no matching host_id found)")
+        return {"skipped": True, "results": {}}
+
+    safe_host = urllib.parse.quote(resolved_host, safe=":")
     samples_url = (
-        f"https://api.webmaster.yandex.net/v4/user/{user_id}/hosts/{encoded_host}/search-urls/in-search/samples"
+        f"https://api.webmaster.yandex.net/v4/user/{user_id}/hosts/{safe_host}/search-urls/in-search/samples"
     )
     indexed_urls: set[str] = set()
     try:
@@ -451,6 +475,7 @@ def process_project(
         session,
         os.environ.get("YANDEX_WEBMASTER_TOKEN"),
         project.get("yandex_host_id"),
+        project["domain"],
         urls,
     )
     gsc_res = check_gsc(
