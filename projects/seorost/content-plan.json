@@ -96,8 +96,9 @@
       "primary_keyword": "seo продвижение сайта заказать",
       "wordstat_rf": 1727,
       "scheduled_at": "2026-12-30T10:00:00+03:00",
-      "status": "grok_done",
-      "grok_done_at": "2026-12-30"
+      "status": "published_verified",
+      "grok_done_at": "2026-12-30",
+      "verified_at": "2026-12-30"
     },
     {
       "id": 4,
