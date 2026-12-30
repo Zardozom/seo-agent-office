@@ -9,6 +9,9 @@
 
 ---
 
+## 2026-12-30
+- Automation Grok (cron 07:04 UTC / 10:04 МСК): статья #3 [chastnyi-seo-specialist-ili-agentstvo](projects/seorost/pages/page-chastnyi-seo-specialist-ili-agentstvo.php) написана из `planned`, статус → `grok_done`. Hero: SVG-весы «частник vs команда»; body: подбор формата по 5 критериям, CTA `https://seorost.ru/#contacts`; JSON-LD, FAQ, `.sr-page`. Карточка в [page-blog.php](projects/seorost/pages/page-blog.php), отчёт в [grok-tasks.md](projects/seorost/grok-tasks.md). В очереди осталось 9 `planned` — пополнение тем не требовалось (порог ≤2).
+
 ## 2026-12-28
 - Контроль T+2 больше не спрашивает подтверждение: Perplexity сам пишет статус и журнал и отдаёт только отчёт. Правило внесено в [PIPELINE-SYNC.md](projects/seorost/PIPELINE-SYNC.md).
 - Контроль T+2 (12:00 МСК, запись 13:04): статья #2 [stoimost-seo-prodvizheniya-saita](https://seorost.ru/stoimost-seo-prodvizheniya-saita/) переведена из `grok_done` в `published_verified`. В [page-stoimost-seo-prodvizheniya-saita.php](projects/seorost/pages/page-stoimost-seo-prodvizheniya-saita.php) `<style id="seorost-isolated-css">` сразу после `wp_head()`; схема «6 слоёв сметы» в `.sr-hero` и вилка «тип × конкуренция» с CTA `https://seorost.ru/#contacts` на месте. Канонический URL после сброса кэша WP Rocket отдаёт те же блоки (`Last-Modified` 13:03 МСК). IndexNow повторно ответил 200. Индексацию в Search Console не проверял: окно 09–10.01.2027 ещё не наступило.

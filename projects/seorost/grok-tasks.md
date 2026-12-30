@@ -23,5 +23,6 @@
 
 ## Журнал выполненных задач Grok Build
 
+- `2026-12-30` · `chastnyi-seo-specialist-ili-agentstvo` · hero: SVG весы частник vs команда; body: подбор формата 5×критериев; QA: 375px, TOC wrap, AA · полная статья из `planned`
 - `2026-12-28` · `stoimost-seo-prodvizheniya-saita` · hero: 6 слоёв сметы CSS stagger+stroke; body: вилка тип×конкуренция; QA: 375px, TOC wrap, AA
 - `2026-12-25` · `geo-prodvizhenie-v-neirosetyah` · hero: SVG RAG/Schema→4 ИИ; body: чек-лист 6×%; QA: прод PASS

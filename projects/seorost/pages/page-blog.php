@@ -58,6 +58,12 @@ body.admin-bar .sr-header{top:32px}
   <p class="sr-sub">Практические разборы, чек-листы и стратегии продвижения сайтов в Яндексе, Google и нейросетях (ChatGPT, Алиса, Gemini) от Ильи Ливенцева.</p>
 
   <section class="sr-cards">
+    <a class="sr-card" href="https://seorost.ru/chastnyi-seo-specialist-ili-agentstvo/">
+      <span class="sr-tag">Выбор подрядчика</span>
+      <h2>Частный SEO-специалист или агентство: как выбрать подрядчика без слива бюджета</h2>
+      <p>Сравнение форматов, красные флаги, Wordstat и интерактивный подбор: когда выгоднее частник с GEO, а когда команда агентства.</p>
+      <span class="sr-card-meta">30.12.2026 · ~11 мин чтения</span>
+    </a>
     <a class="sr-card" href="https://seorost.ru/stoimost-seo-prodvizheniya-saita/">
       <span class="sr-tag">Цены / SEO</span>
       <h2>Сколько стоит SEO-продвижение сайта в 2026–2027 году: из чего складывается бюджет</h2>
