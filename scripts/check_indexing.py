@@ -182,6 +182,7 @@ def check_gsc(
     session: requests.Session,
     sa_json_raw: str | None,
     site_url: str | None,
+    base_url: str,
     urls: list[str],
 ) -> dict[str, Any]:
     if not sa_json_raw:
@@ -210,27 +211,42 @@ def check_gsc(
         "Authorization": f"Bearer {access_token}",
         "Content-Type": "application/json",
     }
+    alt_site_url = base_url.rstrip("/") + "/"
+    candidates = [site_url] + ([alt_site_url] if alt_site_url != site_url else [])
+    active_site_url = candidates[0]
+
     results: dict[str, dict[str, Any]] = {}
     for url in urls:
-        try:
-            resp = session.post(
-                "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
-                headers=headers,
-                json={"inspectionUrl": url, "siteUrl": site_url},
-                timeout=REQUEST_TIMEOUT,
-            )
-            resp.raise_for_status()
-            idx = resp.json().get("inspectionResult", {}).get("indexStatusResult", {})
+        last_exc: Exception | None = None
+        resp_json: dict[str, Any] | None = None
+        for cand in [active_site_url] + [c for c in candidates if c != active_site_url]:
+            try:
+                resp = session.post(
+                    "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+                    headers=headers,
+                    json={"inspectionUrl": url, "siteUrl": cand},
+                    timeout=REQUEST_TIMEOUT,
+                )
+                if resp.status_code == 403 and cand != candidates[-1]:
+                    continue
+                resp.raise_for_status()
+                active_site_url = cand
+                resp_json = resp.json()
+                break
+            except Exception as exc:
+                last_exc = exc
+        if resp_json is not None:
+            idx = resp_json.get("inspectionResult", {}).get("indexStatusResult", {})
             results[url] = {
                 "verdict": idx.get("verdict", "UNKNOWN"),
                 "coverageState": idx.get("coverageState", ""),
                 "lastCrawlTime": idx.get("lastCrawlTime"),
             }
-        except Exception as exc:
-            log(f"  [Google Search Console] ERROR inspecting {url}: {exc}")
-            results[url] = {"verdict": "ERROR", "coverageState": str(exc), "lastCrawlTime": None}
+        else:
+            log(f"  [Google Search Console] ERROR inspecting {url}: {last_exc}")
+            results[url] = {"verdict": "ERROR", "coverageState": str(last_exc), "lastCrawlTime": None}
 
-    log(f"  [Google Search Console] Checked {len(results)} URLs")
+    log(f"  [Google Search Console] Checked {len(results)} URLs (siteUrl={active_site_url})")
     return {"skipped": False, "results": results}
 
 
@@ -257,11 +273,14 @@ def check_bing(
             )
             resp.raise_for_status()
             d = resp.json().get("d") or {}
-            is_indexed = bool(d.get("IsPage")) and bool(d.get("LastCrawledDate"))
+            http_status = d.get("HttpStatus") or 0
+            last_crawled = d.get("LastCrawledDate") or ""
+            has_real_crawl = bool(last_crawled) and "-62135596800000" not in str(last_crawled)
+            is_indexed = bool(d.get("IsPage")) and http_status == 200 and has_real_crawl
             results[url] = {
                 "status": "indexed" if is_indexed else "not_indexed",
-                "http_status": d.get("HttpStatus"),
-                "last_crawled": d.get("LastCrawledDate"),
+                "http_status": http_status,
+                "last_crawled": last_crawled if has_real_crawl else None,
             }
         except Exception as exc:
             log(f"  [Bing Webmaster] ERROR checking {url}: {exc}")
@@ -482,6 +501,7 @@ def process_project(
         session,
         os.environ.get("GSC_SERVICE_ACCOUNT_JSON"),
         project.get("gsc_site_url"),
+        project["base_url"],
         urls,
     )
     bing_res = check_bing(
