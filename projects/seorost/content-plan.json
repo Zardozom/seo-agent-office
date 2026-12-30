@@ -31,13 +31,18 @@
             "http_status": 0,
             "last_crawled": "/Date(-62135596800000)/"
           },
-          "checked_at": "2026-12-29T23:37:15+00:00"
+          "checked_at": "2026-12-30T00:28:49+00:00",
+          "google": {
+            "verdict": "ERROR",
+            "coverageState": "403 Client Error: Forbidden for url: https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+            "lastCrawlTime": null
+          }
         },
         "traffic_30d": {
           "yandex_search": 0,
           "google_search": 0,
           "ai_referrals": 0,
-          "checked_at": "2026-12-29T23:37:15+00:00"
+          "checked_at": "2026-12-30T00:28:49+00:00"
         }
       }
     },
@@ -60,13 +65,18 @@
             "http_status": 0,
             "last_crawled": "/Date(-62135596800000)/"
           },
-          "checked_at": "2026-12-29T23:37:15+00:00"
+          "checked_at": "2026-12-30T00:28:49+00:00",
+          "google": {
+            "verdict": "ERROR",
+            "coverageState": "403 Client Error: Forbidden for url: https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+            "lastCrawlTime": null
+          }
         },
         "traffic_30d": {
           "yandex_search": 0,
           "google_search": 0,
           "ai_referrals": 0,
-          "checked_at": "2026-12-29T23:37:15+00:00"
+          "checked_at": "2026-12-30T00:28:49+00:00"
         }
       }
     },
