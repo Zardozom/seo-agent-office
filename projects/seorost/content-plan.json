@@ -27,14 +27,14 @@
       "monitoring": {
         "indexing": {
           "bing": {
-            "status": "indexed",
+            "status": "not_indexed",
             "http_status": 0,
-            "last_crawled": "/Date(-62135596800000)/"
+            "last_crawled": null
           },
-          "checked_at": "2026-12-30T00:28:49+00:00",
+          "checked_at": "2026-12-30T00:46:46+00:00",
           "google": {
-            "verdict": "ERROR",
-            "coverageState": "403 Client Error: Forbidden for url: https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+            "verdict": "NEUTRAL",
+            "coverageState": "URL is unknown to Google",
             "lastCrawlTime": null
           }
         },
@@ -42,7 +42,7 @@
           "yandex_search": 0,
           "google_search": 0,
           "ai_referrals": 0,
-          "checked_at": "2026-12-30T00:28:49+00:00"
+          "checked_at": "2026-12-30T00:46:46+00:00"
         }
       }
     },
@@ -61,14 +61,14 @@
       "monitoring": {
         "indexing": {
           "bing": {
-            "status": "indexed",
+            "status": "not_indexed",
             "http_status": 0,
-            "last_crawled": "/Date(-62135596800000)/"
+            "last_crawled": null
           },
-          "checked_at": "2026-12-30T00:28:49+00:00",
+          "checked_at": "2026-12-30T00:46:46+00:00",
           "google": {
-            "verdict": "ERROR",
-            "coverageState": "403 Client Error: Forbidden for url: https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+            "verdict": "NEUTRAL",
+            "coverageState": "URL is unknown to Google",
             "lastCrawlTime": null
           }
         },
@@ -76,7 +76,7 @@
           "yandex_search": 0,
           "google_search": 0,
           "ai_referrals": 0,
-          "checked_at": "2026-12-30T00:28:49+00:00"
+          "checked_at": "2026-12-30T00:46:46+00:00"
         }
       }
     },

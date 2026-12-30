@@ -1,11 +1,11 @@
 # Отчёт по индексации, трафику и GEO — seorost.ru
 
 - **Проект:** `seorost` (https://seorost.ru)
-- **Обновлено (UTC):** 2026-12-30T00:28:49+00:00
+- **Обновлено (UTC):** 2026-12-30T00:46:46+00:00
 - **Опубликованных статей проверено:** 2
 - **GEO-проверка в этом запуске:** нет
 
 | ID | Статья (slug) | Дата публ. | Яндекс | Google | Bing | Я.Поиск (30д) | Google (30д) | AI-трафик (30д) | GEO (цитирование) |
 |---:|---|---|---|---|---|---:|---:|---:|---|
-| 1 | [geo-prodvizhenie-v-neirosetyah](https://seorost.ru/geo-prodvizhenie-v-neirosetyah/) | 2026-12-25 | n/a | ERROR | indexed | 0 | 0 | 0 | — |
-| 2 | [stoimost-seo-prodvizheniya-saita](https://seorost.ru/stoimost-seo-prodvizheniya-saita/) | 2026-12-28 | n/a | ERROR | indexed | 0 | 0 | 0 | — |
+| 1 | [geo-prodvizhenie-v-neirosetyah](https://seorost.ru/geo-prodvizhenie-v-neirosetyah/) | 2026-12-25 | n/a | NEUTRAL | not_indexed | 0 | 0 | 0 | — |
+| 2 | [stoimost-seo-prodvizheniya-saita](https://seorost.ru/stoimost-seo-prodvizheniya-saita/) | 2026-12-28 | n/a | NEUTRAL | not_indexed | 0 | 0 | 0 | — |
