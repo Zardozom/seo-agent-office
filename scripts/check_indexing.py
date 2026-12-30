@@ -471,6 +471,70 @@ def check_geo(
     return {"skipped": False, "results": results}
 
 
+def send_telegram_summary(
+    session: requests.Session,
+    project: dict[str, Any],
+    published_items: list[dict[str, Any]],
+    run_geo: bool,
+    dry_run: bool,
+) -> None:
+    bot_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not bot_token or not chat_id:
+        log("  [Telegram] SKIPPED (no secret: TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID)")
+        return
+
+    total = len(published_items)
+    ya_idx = gg_idx = bg_idx = geo_cited = 0
+    ya_tr = gg_tr = ai_tr = 0
+    for it in published_items:
+        mon = it.get("monitoring") or {}
+        idx = mon.get("indexing") or {}
+        tr = mon.get("traffic_30d") or {}
+        geo = mon.get("geo") or {}
+        if idx.get("yandex") == "indexed":
+            ya_idx += 1
+        gg = idx.get("google")
+        if (isinstance(gg, dict) and gg.get("verdict") == "PASS") or gg == "PASS":
+            gg_idx += 1
+        bg = idx.get("bing")
+        if (isinstance(bg, dict) and bg.get("status") == "indexed") or bg == "indexed":
+            bg_idx += 1
+        ya_tr += int(tr.get("yandex_search") or 0)
+        gg_tr += int(tr.get("google_search") or 0)
+        ai_tr += int(tr.get("ai_referrals") or 0)
+        if geo.get("cited_in"):
+            geo_cited += 1
+
+    repo = os.environ.get("GITHUB_REPOSITORY", "Zardozom/seo-agent-office")
+    report_url = f"https://github.com/{repo}/blob/main/{project['report_path']}"
+    lines = [
+        f"SEO-отчёт: {project['domain']} ({msk_today().isoformat()})",
+        f"Статей проверено: {total}",
+        f"Индексация: Яндекс {ya_idx}/{total} | Google {gg_idx}/{total} | Bing {bg_idx}/{total}",
+        f"Трафик (30д): Яндекс {ya_tr} | Google {gg_tr} | AI {ai_tr}",
+    ]
+    if run_geo:
+        lines.append(f"GEO (цитирование в ИИ): {geo_cited}/{total}")
+    lines.append(f"Полный отчёт: {report_url}")
+    text = "\n".join(lines)
+
+    if dry_run:
+        log(f"  [Telegram] DRY-RUN message:\n{text}")
+        return
+
+    try:
+        resp = session.post(
+            f"https://api.telegram.org/bot{bot_token}/sendMessage",
+            json={"chat_id": chat_id, "text": text, "disable_web_page_preview": True},
+            timeout=REQUEST_TIMEOUT,
+        )
+        resp.raise_for_status()
+        log("  [Telegram] Summary sent successfully")
+    except Exception as exc:
+        log(f"  [Telegram] ERROR sending summary: {exc}")
+
+
 def render_report(
     project: dict[str, Any],
     published_items: list[dict[str, Any]],
@@ -614,15 +678,16 @@ def process_project(
             }
 
     report_md = render_report(project, published, now_iso, run_geo=run_geo)
-    if dry_run:
+    if not dry_run:
+        plan_path.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        report_path = pathlib.Path(project["report_path"])
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        report_path.write_text(report_md, encoding="utf-8")
+        log(f"  Updated {plan_path} and {report_path}")
+    else:
         log("  [DRY-RUN] Skipping write to content-plan.json and indexing-report.md")
-        return
 
-    plan_path.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    report_path = pathlib.Path(project["report_path"])
-    report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_text(report_md, encoding="utf-8")
-    log(f"  Updated {plan_path} and {report_path}")
+    send_telegram_summary(session, project, published, run_geo=run_geo, dry_run=dry_run)
 
 
 def main() -> int:
