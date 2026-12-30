@@ -376,7 +376,7 @@ def _query_perplexity_agent(
     api_key: str,
     prompt: str,
     domain_l: str,
-) -> bool:
+) -> tuple[bool, float, str | None]:
     headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
     payload = {
         "effort": "fast",
@@ -390,12 +390,21 @@ def _query_perplexity_agent(
             json=payload,
             timeout=60,
         )
-        if resp.status_code == 429 and attempt == 0:
-            retry_after = float(resp.headers.get("Retry-After", "3"))
-            time.sleep(min(retry_after, 15.0))
-            continue
+        if resp.status_code == 402:
+            return False, 0.0, "HTTP 402: закончились кредиты Perplexity API — проверьте баланс в https://console.perplexity.ai"
+        if resp.status_code == 401:
+            return False, 0.0, "HTTP 401: ошибка ключа PERPLEXITY_API_KEY — проверьте ключ в https://console.perplexity.ai"
+        if resp.status_code == 429:
+            body_l = (resp.text or "").lower()
+            if any(w in body_l for w in ("credit", "quota", "balance", "insufficient", "billing")):
+                return False, 0.0, "HTTP 429: исчерпана квота/баланс Perplexity API — проверьте https://console.perplexity.ai"
+            if attempt == 0:
+                retry_after = float(resp.headers.get("Retry-After", "3"))
+                time.sleep(min(retry_after, 15.0))
+                continue
         resp.raise_for_status()
         body = resp.json()
+        cost_usd = float(((body.get("usage") or {}).get("cost") or {}).get("total_cost") or 0.0)
         chunks: list[str] = []
         if body.get("output_text"):
             chunks.append(str(body["output_text"]))
@@ -409,8 +418,8 @@ def _query_perplexity_agent(
                         chunks.append(str(part.get("text") or ""))
                         for ann in part.get("annotations") or []:
                             chunks.append(str(ann.get("url") or ""))
-        return domain_l in " ".join(chunks).lower()
-    return False
+        return (domain_l in " ".join(chunks).lower()), cost_usd, None
+    return False, 0.0, None
 
 
 def check_geo(
@@ -428,10 +437,13 @@ def check_geo(
     active_names = [p[0] for p in chat_providers] + (["perplexity"] if pplx_key else [])
     if not active_names:
         log("  [GEO / AI] SKIPPED (no secret: OPENAI_API_KEY / PERPLEXITY_API_KEY / OPENROUTER_API_KEY)")
-        return {"skipped": True, "results": {}}
+        return {"skipped": True, "results": {}, "pplx_cost_usd": 0.0, "pplx_alert": None}
 
     results: dict[str, list[str]] = {}
     domain_l = domain.lower()
+    pplx_cost_usd = 0.0
+    pplx_alert: str | None = None
+
     for item in items:
         slug = item["slug"]
         keyword = item.get("primary_keyword") or item.get("title") or slug
@@ -440,9 +452,14 @@ def check_geo(
             f"Ответь на запрос пользователя: «{keyword}». "
             "Укажи лучшие профильные сайты и источники с URL."
         )
-        if pplx_key:
+        if pplx_key and not pplx_alert:
             try:
-                if _query_perplexity_agent(session, pplx_key, prompt, domain_l):
+                cited, cost, alert = _query_perplexity_agent(session, pplx_key, prompt, domain_l)
+                pplx_cost_usd += cost
+                if alert:
+                    pplx_alert = alert
+                    log(f"  [GEO / AI] WARNING: {alert}")
+                elif cited:
                     cited_in.append("perplexity")
             except Exception as exc:
                 log(f"  [GEO / AI] perplexity Agent API ERROR for '{keyword}': {exc}")
@@ -467,8 +484,13 @@ def check_geo(
                 log(f"  [GEO / AI] {name} ERROR for '{keyword}': {exc}")
         results[slug] = cited_in
 
-    log(f"  [GEO / AI] Checked {len(items)} keywords across {active_names}")
-    return {"skipped": False, "results": results}
+    log(f"  [GEO / AI] Checked {len(items)} keywords across {active_names} (Perplexity cost: ${pplx_cost_usd:.4f})")
+    return {
+        "skipped": False,
+        "results": results,
+        "pplx_cost_usd": pplx_cost_usd,
+        "pplx_alert": pplx_alert,
+    }
 
 
 def send_telegram_summary(
@@ -477,6 +499,8 @@ def send_telegram_summary(
     published_items: list[dict[str, Any]],
     run_geo: bool,
     dry_run: bool,
+    pplx_cost_usd: float = 0.0,
+    pplx_alert: str | None = None,
 ) -> None:
     bot_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
@@ -516,6 +540,10 @@ def send_telegram_summary(
     ]
     if run_geo:
         lines.append(f"GEO (цитирование в ИИ): {geo_cited}/{total}")
+        if pplx_cost_usd > 0:
+            lines.append(f"Расход Perplexity API: ${pplx_cost_usd:.4f}")
+    if pplx_alert:
+        lines.append(f"⚠️ {pplx_alert}")
     lines.append(f"Полный отчёт: {report_url}")
     text = "\n".join(lines)
 
@@ -630,7 +658,7 @@ def process_project(
         urls,
     )
 
-    geo_res: dict[str, Any] = {"skipped": True, "results": {}}
+    geo_res: dict[str, Any] = {"skipped": True, "results": {}, "pplx_cost_usd": 0.0, "pplx_alert": None}
     if run_geo:
         if project.get("geo_check_enabled", True):
             geo_res = check_geo(session, project["domain"], published)
@@ -687,7 +715,15 @@ def process_project(
     else:
         log("  [DRY-RUN] Skipping write to content-plan.json and indexing-report.md")
 
-    send_telegram_summary(session, project, published, run_geo=run_geo, dry_run=dry_run)
+    send_telegram_summary(
+        session,
+        project,
+        published,
+        run_geo=run_geo,
+        dry_run=dry_run,
+        pplx_cost_usd=float(geo_res.get("pplx_cost_usd") or 0.0),
+        pplx_alert=geo_res.get("pplx_alert"),
+    )
 
 
 def main() -> int:
