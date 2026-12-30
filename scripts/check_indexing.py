@@ -9,6 +9,7 @@ import json
 import os
 import pathlib
 import sys
+import time
 import urllib.parse
 from typing import Any
 
@@ -370,20 +371,62 @@ def check_metrika(
     return {"skipped": False, "results": results}
 
 
+def _query_perplexity_agent(
+    session: requests.Session,
+    api_key: str,
+    prompt: str,
+    domain_l: str,
+) -> bool:
+    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+    payload = {
+        "effort": "fast",
+        "input": prompt,
+        "tools": [{"type": "web_search"}],
+    }
+    for attempt in range(2):
+        resp = session.post(
+            "https://api.perplexity.ai/v1/agent",
+            headers=headers,
+            json=payload,
+            timeout=60,
+        )
+        if resp.status_code == 429 and attempt == 0:
+            retry_after = float(resp.headers.get("Retry-After", "3"))
+            time.sleep(min(retry_after, 15.0))
+            continue
+        resp.raise_for_status()
+        body = resp.json()
+        chunks: list[str] = []
+        if body.get("output_text"):
+            chunks.append(str(body["output_text"]))
+        for item in body.get("output") or []:
+            if item.get("type") == "search_results":
+                for res in item.get("results") or []:
+                    chunks.append(str(res.get("url") or ""))
+            elif item.get("type") == "message":
+                for part in item.get("content") or []:
+                    if part.get("type") == "output_text":
+                        chunks.append(str(part.get("text") or ""))
+                        for ann in part.get("annotations") or []:
+                            chunks.append(str(ann.get("url") or ""))
+        return domain_l in " ".join(chunks).lower()
+    return False
+
+
 def check_geo(
     session: requests.Session,
     domain: str,
     items: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    providers: list[tuple[str, str, str, str]] = []
+    chat_providers: list[tuple[str, str, str, str]] = []
     if os.environ.get("OPENAI_API_KEY"):
-        providers.append(("openai", "https://api.openai.com/v1/chat/completions", os.environ["OPENAI_API_KEY"], "gpt-4o-mini"))
-    if os.environ.get("PERPLEXITY_API_KEY"):
-        providers.append(("perplexity", "https://api.perplexity.ai/chat/completions", os.environ["PERPLEXITY_API_KEY"], "sonar"))
+        chat_providers.append(("openai", "https://api.openai.com/v1/chat/completions", os.environ["OPENAI_API_KEY"], "gpt-4o-mini"))
     if os.environ.get("OPENROUTER_API_KEY"):
-        providers.append(("openrouter", "https://openrouter.ai/api/v1/chat/completions", os.environ["OPENROUTER_API_KEY"], "openai/gpt-4o-mini"))
+        chat_providers.append(("openrouter", "https://openrouter.ai/api/v1/chat/completions", os.environ["OPENROUTER_API_KEY"], "openai/gpt-4o-mini"))
+    pplx_key = os.environ.get("PERPLEXITY_API_KEY", "").strip()
 
-    if not providers:
+    active_names = [p[0] for p in chat_providers] + (["perplexity"] if pplx_key else [])
+    if not active_names:
         log("  [GEO / AI] SKIPPED (no secret: OPENAI_API_KEY / PERPLEXITY_API_KEY / OPENROUTER_API_KEY)")
         return {"skipped": True, "results": {}}
 
@@ -397,7 +440,13 @@ def check_geo(
             f"Ответь на запрос пользователя: «{keyword}». "
             "Укажи лучшие профильные сайты и источники с URL."
         )
-        for name, endpoint, api_key, model in providers:
+        if pplx_key:
+            try:
+                if _query_perplexity_agent(session, pplx_key, prompt, domain_l):
+                    cited_in.append("perplexity")
+            except Exception as exc:
+                log(f"  [GEO / AI] perplexity Agent API ERROR for '{keyword}': {exc}")
+        for name, endpoint, api_key, model in chat_providers:
             try:
                 resp = session.post(
                     endpoint,
@@ -418,7 +467,7 @@ def check_geo(
                 log(f"  [GEO / AI] {name} ERROR for '{keyword}': {exc}")
         results[slug] = cited_in
 
-    log(f"  [GEO / AI] Checked {len(items)} keywords across {[p[0] for p in providers]}")
+    log(f"  [GEO / AI] Checked {len(items)} keywords across {active_names}")
     return {"skipped": False, "results": results}
 
 
