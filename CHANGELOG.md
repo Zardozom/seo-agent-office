@@ -6,8 +6,17 @@
 1. В начале каждого чата до любых действий прочитать `CHANGELOG.md` через коннектор GitHub.
 2. После любого изменения обновить `CHANGELOG.md` в GitHub.
 3. В конце ответа после коммита указать: «Журнал в GitHub обновлён» и ссылку на коммит.
+4. Перед стартом чата сначала читать GitHub.
+5. После каждого чата записывать историю сеанса, поиск и компьютер в `sessions/`. Задача: [TASKS.md](TASKS.md).
 
 ---
+
+## 2027-01-02
+- Общий журнал сеансов остаётся в `Zardozom/seo-agent-office`. Отдельный репозиторий не создавался: журнал проекта уже существует.
+- Добавлена постоянная задача синхронизации чатов: [TASKS.md](TASKS.md).
+- Записаны сеансы чата про интерактивное КП: [sessions/2027-01-02-kp-seo-presentation.md](sessions/2027-01-02-kp-seo-presentation.md) и [sessions/2027-01-02-session-sync.md](sessions/2027-01-02-session-sync.md).
+- Веб-презентация КП собрана локально и ждёт согласования. В этот коммит файлы оффера не входили. Сайт не публиковался.
+- Секреты в репозиторий не записывались.
 
 ## 2026-12-30
 - Automation Grok (cron 07:04 UTC / 10:04 МСК): статья #3 [chastnyi-seo-specialist-ili-agentstvo](projects/seorost/pages/page-chastnyi-seo-specialist-ili-agentstvo.php) написана из `planned`, статус → `grok_done`. Hero: SVG-весы «частник vs команда»; body: подбор формата по 5 критериям, CTA `https://seorost.ru/#contacts`; JSON-LD, FAQ, `.sr-page`. Карточка в [page-blog.php](projects/seorost/pages/page-blog.php), отчёт в [grok-tasks.md](projects/seorost/grok-tasks.md). В очереди осталось 9 `planned` — пополнение тем не требовалось (порог ≤2).
