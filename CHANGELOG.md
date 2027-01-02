@@ -12,6 +12,8 @@
 ---
 
 ## 2027-01-02
+- Илья написал «отправь все в гитхаб». Интерактивная презентация КП сохранена в [projects/seorost/offers/seo-articles/index.html](projects/seorost/offers/seo-articles/index.html) и [projects/seorost/offers/seo-articles/README.md](projects/seorost/offers/seo-articles/README.md). Сайт не публиковался.
+- Записан сеанс отправки: [sessions/2027-01-02-offer-to-github.md](sessions/2027-01-02-offer-to-github.md).
 - Общий журнал сеансов остаётся в `Zardozom/seo-agent-office`. Отдельный репозиторий не создавался: журнал проекта уже существует.
 - Добавлена постоянная задача синхронизации чатов: [TASKS.md](TASKS.md).
 - Записаны сеансы чата про интерактивное КП: [sessions/2027-01-02-kp-seo-presentation.md](sessions/2027-01-02-kp-seo-presentation.md) и [sessions/2027-01-02-session-sync.md](sessions/2027-01-02-session-sync.md).
