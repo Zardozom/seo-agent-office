@@ -31,12 +31,13 @@
             "http_status": 0,
             "last_crawled": null
           },
-          "checked_at": "2027-01-01T18:00:19+00:00",
+          "checked_at": "2027-01-02T16:50:24+00:00",
           "google": {
             "verdict": "NEUTRAL",
             "coverageState": "URL is unknown to Google",
             "lastCrawlTime": null
-          }
+          },
+          "yandex": "indexed"
         },
         "traffic_30d": {
           "yandex_search": 0,
@@ -69,12 +70,13 @@
             "http_status": 0,
             "last_crawled": null
           },
-          "checked_at": "2027-01-01T18:00:19+00:00",
+          "checked_at": "2027-01-02T16:50:24+00:00",
           "google": {
             "verdict": "NEUTRAL",
             "coverageState": "URL is unknown to Google",
             "lastCrawlTime": null
-          }
+          },
+          "yandex": "indexed"
         },
         "traffic_30d": {
           "yandex_search": 0,
@@ -106,12 +108,13 @@
             "coverageState": "URL is unknown to Google",
             "lastCrawlTime": null
           },
-          "checked_at": "2027-01-01T18:00:19+00:00",
+          "checked_at": "2027-01-02T16:50:24+00:00",
           "bing": {
             "status": "not_indexed",
             "http_status": 0,
             "last_crawled": null
-          }
+          },
+          "yandex": "not_indexed"
         },
         "traffic_30d": {
           "yandex_search": 0,
